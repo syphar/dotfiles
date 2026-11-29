@@ -169,6 +169,7 @@ neovim = "latest"
 tree-sitter = "latest"
 "github:fastly/cli" = "latest"
 postgres = "latest"
+lnav = "latest"
 
 [settings.cargo]
 binstall = true
