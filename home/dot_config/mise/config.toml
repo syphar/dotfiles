@@ -170,6 +170,7 @@ tree-sitter = "latest"
 "github:fastly/cli" = "latest"
 postgres = "latest"
 lnav = "latest"
+yazi = "latest"
 
 [settings.cargo]
 binstall = true
