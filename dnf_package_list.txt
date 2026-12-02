@@ -237,6 +237,7 @@ libertas-firmware
 libglvnd-gles
 libpq-devel
 libreoffice-calc
+libreoffice-draw
 libreoffice-emailmerge
 libreoffice-graphicfilter
 libreoffice-impress
