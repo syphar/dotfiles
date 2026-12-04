@@ -76,7 +76,8 @@
     "mattpocock-skills@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "diagram-design@diagram-design": true,
-    "humanizer@humanizer": true
+    "humanizer@humanizer": true,
+    "pyright-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "thermondo-skills": {
