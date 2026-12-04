@@ -72,7 +72,11 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "terraform@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "diagram-design@diagram-design": true,
+    "humanizer@humanizer": true
   },
   "extraKnownMarketplaces": {
     "thermondo-skills": {
@@ -91,6 +95,18 @@
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
       }
     }
   },
