@@ -10,6 +10,7 @@ default:
 daily-update:
     git pull # to allow SSH key access in 1p, once, so later steps can use it
     just update-system
+    just update-claude-desktop
     just backup-package-list
     just update-generated-autocompletes
     just update-cached-pypi-package-list
@@ -60,6 +61,11 @@ update-system:
     mise upgrade
     # restart systemd services etc after update
     sudo needrestart -r a
+
+update-claude-desktop:
+    # unofficial installer (github.com/ajithakdev/claude-desktop-rpm), its own timer is off
+    claude-desktop-rpm self-update || echo "self-update failed, but ok"
+    claude-desktop-rpm update || echo "update failed, but ok"
 
 backup-package-list:
     # Flatpak entries retain their origin for restoration; the DNF source
