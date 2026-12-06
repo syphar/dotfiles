@@ -54,7 +54,8 @@ return {
 				default = { "lsp", "snippets", "path", "buffer" },
 			},
 			fuzzy = {
-				sorts = { "kind", "exact", "score", "sort_text" },
+				-- blink's default (score, sort_text) with exact matches first
+				sorts = { "exact", "score", "sort_text" },
 			},
 		},
 	},
