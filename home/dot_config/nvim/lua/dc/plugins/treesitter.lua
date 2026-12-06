@@ -1,3 +1,6 @@
+-- the treesitter parser name differs from the filetype
+vim.treesitter.language.register("caddy", "caddyfile")
+
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function(args)

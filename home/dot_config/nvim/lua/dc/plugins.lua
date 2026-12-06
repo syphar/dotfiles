@@ -11,7 +11,6 @@ return {
 	},
 
 	-- specific file types
-	{ "isobit/vim-caddyfile",             ft = "caddyfile" },
 	{ "pest-parser/pest.vim",             ft = "pest" },
 	{ "varnishcache-friends/vim-varnish", ft = "vcl" },
 
