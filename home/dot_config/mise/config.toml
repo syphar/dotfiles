@@ -171,6 +171,7 @@ tree-sitter = "latest"
 postgres = "latest"
 lnav = "latest"
 yazi = "latest"
+"pipx:vim-vint" = "latest"
 
 [settings.cargo]
 binstall = true
