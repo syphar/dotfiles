@@ -186,6 +186,7 @@ difftastic = "latest" # `git d` (difftool), see ~/.gitconfig
 tombi = "latest" # TOML language server/formatter/linter
 harper-ls = "latest" # grammar/spelling language server
 fd = "latest"
+rg = "latest"
 
 [settings.cargo]
 binstall = true
