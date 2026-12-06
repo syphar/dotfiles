@@ -4,12 +4,6 @@ function gg
         return 1
     end
 
-    # # Refresh remote tracking refs so [gone] status is current.
-    # command git fetch --all --prune --quiet; or begin
-    #     echo "gg: fetch --prune failed" >&2
-    #     return 1
-    # end
-
     set -l gone_branches (
         command git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads \
         | string match -r '.+ \[gone\]$' \

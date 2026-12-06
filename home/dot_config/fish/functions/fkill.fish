@@ -11,8 +11,6 @@ function fkill
         set pid (/bin/ps -ef | sed 1d | fzf -m | awk '{ print $2; }')
     end
 
-    echo $pid
-
-    test -z $pid
-    or kill -$signal $pid
+    # fzf -m can return several pids
+    set -q pid[1]; and kill -$signal $pid
 end
