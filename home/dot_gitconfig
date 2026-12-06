@@ -105,8 +105,13 @@
 
 [merge]
 	tool = nvim
-    ; conflictstyle = zdiff3  
-    ; conflictstyle = diff3
+	; mergiraf needs the base version in conflict markers for `mergiraf solve`
+	conflictStyle = diff3
+
+; syntax-aware merges, enabled per file type in ~/.config/git/attributes
+[merge "mergiraf"]
+	name = mergiraf
+	driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
 
 [diff]
     tool = difftastic

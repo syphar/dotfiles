@@ -180,6 +180,7 @@ shellcheck = "latest"
 "aqua:Kampfkarren/selene" = "latest"
 buf = "latest"
 editorconfig-checker = "latest"
+"cargo:mergiraf" = "latest" # syntax-aware git merge driver, see ~/.gitconfig
 
 [settings.cargo]
 binstall = true
