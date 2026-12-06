@@ -196,6 +196,16 @@ update-git-repo REPO:
         fi
     fi
 
+    if [ -f "{{ REPO }}/hk.pkl" ]; then
+        # with git >= 2.54 hk registers its hooks in the repo's git config, not .git/hooks
+        if ! git config --get-regexp '^hook\.hk-' >/dev/null; then
+            echo "hk hooks not found, installing..."
+            hk install --mise
+        else
+            echo "hk hooks found"
+        fi
+    fi
+
     if [ -f "{{ REPO }}/.git-blame-ignore-revs" ]; then
         git config blame.ignoreRevsFile .git-blame-ignore-revs
     fi

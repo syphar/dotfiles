@@ -78,6 +78,7 @@ go = "latest"
 "pipx:pipenv" = "latest"
 "pipx:poethepoet" = "latest"
 prek = "latest" # git hooks; drop-in replacement for pre-commit
+hk = "latest" # git hooks / linter runner (hk.pkl)
 "pipx:proselint" = "latest"
 "pipx:pydocstyle" = "latest"
 "pipx:pyprojectsort" = "latest"
