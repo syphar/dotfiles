@@ -1,9 +1,7 @@
 local M = {}
 
 function M.config(cfg)
-	return cfg.base({
-		cmd = { "/opt/homebrew/bin/node", "/opt/homebrew/bin/typescript-language-server", "--stdio" },
-	})
+	return cfg.base()
 end
 
 return M

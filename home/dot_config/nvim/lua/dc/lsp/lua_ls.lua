@@ -15,7 +15,7 @@ function M.config(cfg)
 			".git",
 			".null-ls-root",
 		},
-		single_file_support = false, -- manually disable for now
+		workspace_required = true, -- no server for lua files outside a project
 		settings = {
 			Lua = {
 				runtime = {
