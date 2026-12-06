@@ -8,9 +8,6 @@ set --global -x TMPDIR /tmp
 
 set --global -x VIRTUAL_ENV_DISABLE_PROMPT true
 set --global -x PIP_REQUIRE_VIRTUALENV true
-set --global -x PIP_RESPECT_VIRTUALENV true
-
-set --global -x XDG_CONFIG_HOME $HOME/.config/
 
 set --global -x FD_OPTIONS "--hidden --follow --exclude .git"
 set --global -x FZF_DEFAULT_OPTS "--no-hscroll --ansi --no-mouse --height 40% --layout=reverse --margin=0 --info=inline --preview-window=:noborder"
@@ -27,9 +24,6 @@ set --global -x HOMEBREW_NO_INSTALL_CLEANUP 1
 
 set --global -x FORGIT_LOG_GRAPH_ENABLE 1
 set --global -x FORGIT_DIFF_GIT_OPTS "--ignore-all-space"
-
-set --global -x NVM_DIR "$HOME/.nvm"
-set --global -x PYENV_ROOT "$HOME/.pyenv"
 
 set --global -x NEXTEST_EXPERIMENTAL_RECORD 1
 
@@ -48,13 +42,9 @@ set --global -x _ZO_FZF_OPTS "
     --select-1
     --preview='eza -1 {2..}'"
 
-# fish_add_path $PYENV_ROOT/bin
 fish_add_path $HOME/.cargo/bin
 fish_add_path $HOME/.local/bin
 fish_add_path $HOME/bin
-fish_add_path $HOME/go/bin
 fish_add_path $HOME/.nix-profile/bin
-# fish_add_path /usr/local/opt/curl/bin
-# fish_add_path /usr/local/sbin
 
 

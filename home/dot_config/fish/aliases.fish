@@ -20,17 +20,11 @@ abbr -ag dcb docker compose build
 abbr -ag dc docker compose
 alias dps="docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Label \"com.docker.compose.project\"}}\t{{.Label \"com.docker.compose.service\"}}\t{{.Ports}}'"
 
-alias gemini="GOOGLE_APPLICATION_CREDENTIALS= command gemini"
-
 alias rc='ruff check --watch'
-alias bf="butterfish"
 alias vim="nvim"
 alias vi="nvim"
 abbr -ag da direnv allow
-alias mux="teamocil"
 alias agenda="watch --no-title --color --interval 120 gcalcli agenda --nodeclined --nostarted --details end"
-alias tasks="watch --no-title --color --interval 1 task list"
-alias n='vim -c "NV"'
 alias k9="kill -9"
 abbr -ag pg pgrep -f 
 abbr -ag pk pkill -f 
@@ -53,10 +47,6 @@ abbr -ag bt bacon nextest
 alias ll="eza --long --all --header --icons --group-directories-first --color-scale=size --time-style=relative --git"
 alias l="eza --icons --group-directories-first"
 alias top="btm"
-alias iftop="bandwhich"
-alias objdump="bingrep"
-alias hexdump="hx"
-alias hex="hexyl"
 alias j="jobs"
 
 abbr -ag lg gitui
@@ -86,7 +76,6 @@ abbr -ag hh http --headers
 abbr -ag hb http 
 alias glo 'forgit::log -50'
 
-alias cb='chatblade'
 abbr -ag tw timew
 
 # common typos
