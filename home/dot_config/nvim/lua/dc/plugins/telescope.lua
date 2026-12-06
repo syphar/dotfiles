@@ -253,7 +253,15 @@ return {
 			{ "nvim-lua/plenary.nvim" },
 			{ "nvim-telescope/telescope-fzf-native.nvim",    build = "make" },
 			{ "nvim-telescope/telescope-live-grep-args.nvim" },
+			{ "nvim-telescope/telescope-ui-select.nvim" },
 		},
+		init = function()
+			-- lazy-load telescope on first vim.ui.select; the ui-select extension replaces this function
+			vim.ui.select = function(...)
+				require("telescope")
+				return vim.ui.select(...)
+			end
+		end,
 		config = function()
 			local config_with_preview = {
 				layout_config = {
@@ -301,7 +309,7 @@ return {
 				},
 			})
 
-			for _, ext in ipairs({ "fzf", "notify" }) do
+			for _, ext in ipairs({ "fzf", "notify", "ui-select" }) do
 				require("telescope").load_extension(ext)
 			end
 		end,
