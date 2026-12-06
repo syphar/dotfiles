@@ -35,6 +35,21 @@ daily-update:
     just update-git-repos
     just update-git-worktrees
 
+# variant of daily-update for the remote server: user-level tools only, no sudo/desktop apps
+daily-update-server:
+    # git pull + apply in the chezmoi source dir (this Justfile included)
+    chezmoi update
+    mise upgrade
+    if command -v rustup >/dev/null; then rustup update; fi
+
+    just update-fish
+    just update-vim
+
+    # update tmux plugins
+    ./find_repos "$HOME/.tmux/plugins" | xargs -n 1 sh -c 'just update-git-repo $0 || exit 255'
+
+    if [ -d "$SRC_DIR" ]; then just update-git-repos update-git-worktrees; fi
+
 update-git-repos:
     ./find_repos $SRC_DIR | xargs -n 1 sh -c 'just update-git-repo $0 || exit 255'
 
@@ -210,7 +225,7 @@ update-git-repo REPO:
         git config blame.ignoreRevsFile .git-blame-ignore-revs
     fi
 
-    ln -s $HOME/src/dotfiles/git-hooks/* "{{ REPO }}/.git/hooks" || echo "already exists"
+    ln -s "{{ justfile_directory() }}"/git-hooks/* "{{ REPO }}/.git/hooks" || echo "already exists"
 
 update-git-worktree REPO:
     #!/bin/bash
