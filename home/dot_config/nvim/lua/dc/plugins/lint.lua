@@ -69,15 +69,7 @@ return {
 				ctx.dirname = vim.fn.fnamemodify(ctx.filename, ":h")
 				names = vim.tbl_filter(function(name)
 					local linter = lint.linters[name]
-					if type(linter) ~= "table" then
-						return linter ~= nil
-					end
-					-- skip linters that aren't installed instead of erroring with ENOENT
-					local cmd = type(linter.cmd) == "function" and linter.cmd() or linter.cmd
-					if cmd and vim.fn.executable(cmd) == 0 then
-						return false
-					end
-					return not (linter.condition and not linter.condition(ctx))
+					return linter and not (type(linter) == "table" and linter.condition and not linter.condition(ctx))
 				end, names)
 
 				if #names > 0 then
