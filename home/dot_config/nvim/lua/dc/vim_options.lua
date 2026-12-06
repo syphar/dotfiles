@@ -96,7 +96,8 @@ vim.opt.updatetime = 500
 
 vim.opt.incsearch = true -- search as characters are entered
 vim.opt.hlsearch = true  -- highlight matches
-vim.opt.smartcase = true -- smartcase search
+vim.opt.ignorecase = true -- needed for smartcase
+vim.opt.smartcase = true  -- case-sensitive only when the pattern has uppercase
 
 vim.cmd("set nowrap")
 
