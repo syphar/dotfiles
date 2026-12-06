@@ -21,6 +21,10 @@ if status --is-interactive
         # shortcut: fish 3 doesn't know fzf.fish's "ctrl-r" key names; drop once the server has fish 4
         fzf_configure_bindings --directory=\cf --git_log=\e\cl --git_status=\e\cs \
             --history=\cr --processes=\e\cp --variables=\cv
+        # puffer-fish needs fish 4 (`commandline --search-field`): drop its bindings
+        # and the handler that would re-add them when fish_key_bindings changes
+        functions -e _puffer_fish_key_bindings
+        bind -M insert -e . ! '$' '*'
     end
 
     direnv hook fish | source
