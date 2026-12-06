@@ -185,6 +185,7 @@ editorconfig-checker = "latest"
 difftastic = "latest" # `git d` (difftool), see ~/.gitconfig
 tombi = "latest" # TOML language server/formatter/linter
 harper-ls = "latest" # grammar/spelling language server
+"github:universal-ctags/ctags-nightly-build" = { version = "latest", matching = "release.tar.xz" } # Universal Ctags, also on the server
 fd = "latest"
 rg = "latest"
 gitui = "latest"
