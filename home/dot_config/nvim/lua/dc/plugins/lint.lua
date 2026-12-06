@@ -32,7 +32,7 @@ return {
 			)[1]
 		end
 
-		-- we run shellcheck via pre-commit in the repo root,
+		-- we run shellcheck via prek (pre-commit hooks) in the repo root,
 		-- so I want to do the same for nvim-lint
 		lint.linters.shellcheck.cwd = function(ctx)
 			local root = vim.fs.find(".git", { path = ctx.filename, upward = true })[1]

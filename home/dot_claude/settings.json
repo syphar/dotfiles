@@ -8,7 +8,7 @@
   },
   "permissions": {
     "allow": [
-      "Bash(pre-commit *)",
+      "Bash(prek *)",
       "Bash(chmod *)",
       "Bash(git add *)",
       "Bash(cargo fmt *)",

@@ -42,11 +42,11 @@ number of commits.
 
 ## Pre-commit
 
-If there is a `.pre-commit-config.yaml` file, run pre-commit on the changed
-files before presenting the result:
+If there is a `.pre-commit-config.yaml` file, run the hooks on the changed
+files with `prek` (a faster drop-in for pre-commit) before presenting the result:
 
 ```bash
-pre-commit run --files <changed files>
+prek run --files <changed files>
 ```
 
 ## Branch and PR workflow
