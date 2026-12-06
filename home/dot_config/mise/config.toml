@@ -188,6 +188,7 @@ harper-ls = "latest" # grammar/spelling language server
 fd = "latest"
 rg = "latest"
 gitui = "latest"
+dust = "latest"
 
 [settings.cargo]
 binstall = true
