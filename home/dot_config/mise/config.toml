@@ -176,6 +176,11 @@ yazi = "latest"
     # vint 0.3.21 still imports pkg_resources, removed from newer setuptools
     uvx_args = "--with 'setuptools<81'"
 }
+# linters used by nvim-lint
+shellcheck = "latest"
+"aqua:Kampfkarren/selene" = "latest"
+buf = "latest"
+editorconfig-checker = "latest"
 
 [settings.cargo]
 binstall = true
