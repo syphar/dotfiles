@@ -1,5 +1,6 @@
--- top to bottom; upstream's Linux set ends in "⎯", which most fonts draw mid-height
-local line_no_chars = { "⎺", "⎻", "─", "⎼", "⎽" }
+-- a line at 8 heights, top to bottom (block elements + "Symbols for Legacy Computing";
+-- ghostty and kitty draw these themselves, so they align with the cell)
+local line_no_chars = { "▔", "🭶", "🭷", "🭸", "🭹", "🭺", "🭻", "▁" }
 local function line_no_indicator()
 	local cur, total = vim.fn.line(".") - 1, vim.fn.line("$") - 1
 	if cur == 0 then
