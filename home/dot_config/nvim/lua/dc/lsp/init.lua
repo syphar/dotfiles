@@ -17,7 +17,7 @@ local servers = {
 	"marksman",
 	"ruff",
 	"tailwindcss",
-	"taplo",
+	"tombi",
 	"terraformls",
 	"tflint",
 	"tsc",

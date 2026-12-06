@@ -182,6 +182,7 @@ buf = "latest"
 editorconfig-checker = "latest"
 "cargo:mergiraf" = "latest" # syntax-aware git merge driver, see ~/.gitconfig
 difftastic = "latest" # `git d` (difftool), see ~/.gitconfig
+tombi = "latest" # TOML language server/formatter/linter
 
 [settings.cargo]
 binstall = true
