@@ -181,6 +181,7 @@ shellcheck = "latest"
 buf = "latest"
 editorconfig-checker = "latest"
 "cargo:mergiraf" = "latest" # syntax-aware git merge driver, see ~/.gitconfig
+difftastic = "latest" # `git d` (difftool), see ~/.gitconfig
 
 [settings.cargo]
 binstall = true
