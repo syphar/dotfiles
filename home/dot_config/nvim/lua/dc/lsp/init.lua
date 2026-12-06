@@ -20,7 +20,7 @@ local servers = {
 	"taplo",
 	"terraformls",
 	"tflint",
-	"ts_ls",
+	"tsc",
 	"ty",
 	"vimls",
 	"yamlls",
