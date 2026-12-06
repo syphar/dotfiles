@@ -11,6 +11,7 @@ local servers = {
 	"elixirls",
 	"emmylua_ls",
 	"gopls",
+	"harper_ls",
 	"jdtls",
 	"just",
 	"kotlin_language_server",
