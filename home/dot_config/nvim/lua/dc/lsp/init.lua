@@ -131,7 +131,10 @@ function M.lsp_setup()
 		underline = true,
 		update_in_insert = false,
 		severity_sort = true,
-		virtual_text = false, -- tiny-inline-diagnostic.nvim renders inline diagnostics
+		virtual_text = {
+			source = "if_many",
+			prefix = "●",
+		},
 		float = {
 			source = true,
 		},
