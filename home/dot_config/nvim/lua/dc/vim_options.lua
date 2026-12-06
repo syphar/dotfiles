@@ -193,3 +193,17 @@ vim.api.nvim_create_autocmd("VimResized", {
 		end
 	end,
 })
+
+-- jump to last edited position when opening a file
+vim.api.nvim_create_autocmd("BufReadPost", {
+	callback = function(args)
+		local bo = vim.bo[args.buf]
+		if bo.buftype ~= "" or bo.filetype == "gitcommit" or bo.filetype == "gitrebase" then
+			return
+		end
+		local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+		if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(args.buf) then
+			pcall(vim.api.nvim_win_set_cursor, 0, mark)
+		end
+	end,
+})
