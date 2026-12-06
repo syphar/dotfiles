@@ -178,7 +178,7 @@ yazi = "latest"
 }
 # linters used by nvim-lint
 shellcheck = "latest"
-"aqua:Kampfkarren/selene" = "latest"
+"aqua:Kampfkarren/selene" = { version = "latest", os = ["linux/x64", "macos"] } # no linux/arm64 release (server)
 buf = "latest"
 editorconfig-checker = "latest"
 "cargo:mergiraf" = "latest" # syntax-aware git merge driver, see ~/.gitconfig
