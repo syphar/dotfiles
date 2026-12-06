@@ -57,55 +57,6 @@ return {
 			"warnings",
 		}
 
-		-- temporary until we have more memory again:
-		-- run `cargo check` as normal linter, since we don't have RA
-		lint.linters.cargo_check = function()
-			local filename = vim.api.nvim_buf_get_name(0)
-			local manifest = vim.fs.find("Cargo.toml", { path = filename, upward = true })[1]
-
-			return {
-				cmd = "cargo",
-				args = { "check", "--all-targets", "--message-format=json" },
-				stdin = false,
-				append_fname = false,
-				cwd = manifest and vim.fs.dirname(manifest) or vim.fs.dirname(filename),
-				-- Cargo returns 101 when checking finds compilation errors. Those errors
-				-- are already reported as diagnostics by the parser below.
-				ignore_exitcode = true,
-				parser = lint.linters.clippy.parser,
-			}
-		end
-
-		-- nvim-lint cancels previous runs per buffer. cargo check operates on the
-		-- whole workspace, though, so a run started from another Rust buffer can
-		-- still overlap. Keep only one cargo_check process alive globally.
-		local cargo_check_timeout_ms = 60 * 1000
-		local lint_process = lint.lint
-		local cargo_check_process
-		lint.lint = function(linter, opts)
-			if linter.name == "cargo_check" and cargo_check_process then
-				cargo_check_process:cancel()
-			end
-
-			local process = lint_process(linter, opts)
-			if linter.name == "cargo_check" and process then
-				cargo_check_process = process
-				vim.defer_fn(function()
-					process:cancel()
-				end, cargo_check_timeout_ms)
-			end
-			return process
-		end
-
-		vim.api.nvim_create_autocmd("VimLeavePre", {
-			group = vim.api.nvim_create_augroup("nvim-lint-shutdown", { clear = true }),
-			callback = function()
-				if cargo_check_process then
-					cargo_check_process:cancel()
-				end
-			end,
-		})
-
 		vim.api.nvim_create_autocmd({
 			"BufReadPost",
 			"BufWritePost",
@@ -151,8 +102,6 @@ return {
 			sql = { "sqruff" },
 			vim = { "vint" },
 			yaml = { "yamllint" },
-			-- temporary until we have more memory again:
-			-- rust = { "cargo_check" },
 		}
 	end,
 }
