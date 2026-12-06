@@ -40,6 +40,16 @@ return {
 			rg_opts = "--column --line-number --no-heading --color=always --smart-case "
 				.. "--max-columns=4096 --hidden -g '!.git' -e",
 		}),
+		tags = with_preview,
+		lsp = {
+			symbols = vim.tbl_deep_extend("force", with_preview, {
+				headers = false, -- hide the "Regex filter: <function>" header
+				-- locals and module-level variables are noise in a symbol list
+				regex_filter = function(item)
+					return item.kind ~= "Variable"
+				end,
+			}),
+		},
 	},
 	keys = {
 		{
@@ -60,6 +70,8 @@ return {
 				end
 			end,
 		},
+		{ "<leader>f", fzf("lsp_document_symbols") },
+		{ "<leader>F", fzf("tags") },
 		{ "<leader>m", fzf("buffers") },
 		{ "<leader>ht", fzf("helptags") },
 		-- globs after ` -- `, e.g. `foo -- *.lua !*spec*`
