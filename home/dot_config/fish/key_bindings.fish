@@ -1,4 +1,4 @@
-fish_vi_key_bindings
+set -g fish_key_bindings fish_vi_key_bindings
 
 # ctrl-p == `vv`, like search files in vim
 bind -M insert \cp vv
