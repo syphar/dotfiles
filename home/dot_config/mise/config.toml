@@ -1,5 +1,5 @@
 [tools]
-"aqua:LuaLS/lua-language-server" = "latest"
+"github:EmmyLuaLs/emmylua-analyzer-rust" = { version = "latest", matching = "emmylua_ls" } # the release also ships luafmt etc.
 "aqua:artempyanykh/marksman" = "latest"
 "aqua:openai/codex" = "latest"
 "aqua:rust-lang/rust-analyzer" = { 
