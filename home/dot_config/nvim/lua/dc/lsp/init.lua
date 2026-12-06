@@ -2,12 +2,7 @@ local cfg = {}
 vim.lsp.log.set_level("error")
 require("lspconfig")
 
-function cfg.open_diagnostics_float() end
-
 function cfg.lsp_on_attach(client, bufnr)
-	vim.lsp.log.set_level("error")
-	-- vim.lsp.log.set_level("debug")
-
 	local opts = { buffer = bufnr, silent = true }
 
 	vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts)
@@ -127,7 +122,7 @@ function cfg.lsp_setup()
 			prefix = "●",
 		},
 		float = {
-			source = "always",
+			source = true,
 		},
 	})
 end
