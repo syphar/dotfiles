@@ -5,22 +5,12 @@ vim.g.loaded_tarPlugin = 1
 vim.g.loaded_zip = 1
 vim.g.loaded_zipPlugin = 1
 
-vim.g.loaded_getscript = 1
-vim.g.loaded_getscriptPlugin = 1
-vim.g.loaded_vimball = 1
-vim.g.loaded_vimballPlugin = 1
-
-vim.g.loaded_2html_plugin = 1
-vim.g.loaded_logiPat = 1
-vim.g.loaded_rrhelper = 1
-
 -- vim.g.loaded_netrw = 1 -- this is needed for :GBrowse
 -- vim.g.loaded_netrwPlugin = 1
 -- vim.g.loaded_netrwSettings = 1
 -- vim.g.loaded_netrwFileHandlers = 1
 
-vim.cmd("filetype plugin indent on")
-vim.cmd("syntax enable")
+-- neovim detects truecolor support itself, but keep this explicit for tmux
 vim.o.termguicolors = true
 
 -- search files into subfolders
@@ -39,9 +29,6 @@ vim.opt.wildignore:append({
 	"tags",
 })
 
--- show all options when tab-completing
-vim.opt.wildmenu = true
-
 -- default tab/spaces settings
 vim.opt.expandtab = true
 vim.opt.tabstop = 4
@@ -52,8 +39,6 @@ vim.opt.shiftwidth = 4
 vim.opt.fsync = true
 
 vim.opt.clipboard = "unnamedplus" -- use system clipboard
-vim.opt.autoread = true
-vim.opt.hidden = true
 
 vim.opt.conceallevel = 0
 vim.opt.concealcursor = ""
@@ -73,8 +58,6 @@ vim.opt.foldnestmax = 10    -- 10 nested fold max
 
 vim.opt.list = false
 -- vim.opt.listchars = "tab:>-"
-
-vim.opt.backspace = { "indent", "eol", "start" }
 
 -- mkview and loadview shouldn't do options (which includes keyboard mappings
 -- etc)
@@ -97,8 +80,6 @@ vim.opt.backupdir = backupdir .. "//"
 -- Set updatetime
 vim.opt.updatetime = 500
 
-vim.opt.incsearch = true -- search as characters are entered
-vim.opt.hlsearch = true  -- highlight matches
 vim.opt.ignorecase = true -- needed for smartcase
 vim.opt.smartcase = true  -- case-sensitive only when the pattern has uppercase
 
@@ -163,7 +144,6 @@ vim.opt.redrawtime = 10000
 
 -- Just sync some lines of a large file
 vim.opt.synmaxcol = 400
-vim.cmd("syntax sync minlines=256")
 
 -- When scrolling, keep cursor 10 lines away from screen border
 vim.opt.scrolloff = 10
