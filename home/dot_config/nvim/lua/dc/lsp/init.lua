@@ -54,18 +54,6 @@ function cfg.lsp_on_attach(client, bufnr)
 		})
 	end
 
-	if client:supports_method("textDocument/signatureHelp") then
-		require("lsp_signature").on_attach({
-			doc_lines = 0,
-			-- Always show the signature popup above the cursor when possible.
-			max_height = vim.opt.scrolloff:get() - 3,
-			floating_window_above_cur_line = true,
-			handler_opts = {
-				border = "rounded",
-			},
-		})
-	end
-
 	if client:supports_method("textDocument/inlayHint") then
 		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 	end

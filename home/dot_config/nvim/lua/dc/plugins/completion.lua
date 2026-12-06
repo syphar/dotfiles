@@ -46,6 +46,10 @@ return {
 				ghost_text = { enabled = true },
 				documentation = { auto_show = true },
 			},
+			signature = {
+				enabled = true,
+				window = { border = "rounded", show_documentation = false },
+			},
 			sources = {
 				default = { "lsp", "snippets", "path", "buffer" },
 			},
