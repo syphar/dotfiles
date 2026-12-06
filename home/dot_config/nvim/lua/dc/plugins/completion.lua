@@ -20,7 +20,8 @@ return {
 			},
 		},
 		opts = {
-			snippets = { preset = "luasnip" },
+			-- snippets beat equally good matches (blink default: -3 for snippets), better LSP matches still win
+			snippets = { preset = "luasnip", score_offset = 0 },
 			keymap = {
 				preset = "none",
 				["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
@@ -52,6 +53,9 @@ return {
 			},
 			sources = {
 				default = { "lsp", "snippets", "path", "buffer" },
+				providers = {
+					snippets = { score_offset = 5 },
+				},
 			},
 			fuzzy = {
 				-- blink's default (score, sort_text) with exact matches first
