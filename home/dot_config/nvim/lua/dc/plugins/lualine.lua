@@ -1,9 +1,19 @@
+local line_no_chars = { "⎺", "⎻", "⎼", "⎽", "⎯" }
+local function line_no_indicator()
+	local cur, total = vim.fn.line(".") - 1, vim.fn.line("$") - 1
+	if cur == 0 then
+		return line_no_chars[1]
+	elseif cur == total then
+		return line_no_chars[#line_no_chars]
+	end
+	return line_no_chars[math.floor(cur / total * #line_no_chars) + 1]
+end
+
 return {
 	"nvim-lualine/lualine.nvim",
 	event = "VeryLazy",
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
-		"drzel/vim-line-no-indicator",
 		{
 			"linrongbin16/lsp-progress.nvim",
 			config = function()
@@ -93,7 +103,7 @@ return {
 					},
 					{ "filetype", icon_only = false },
 				},
-				lualine_z = { "LineNoIndicator", "location" },
+				lualine_z = { line_no_indicator, "location" },
 			},
 			inactive_sections = {
 				lualine_a = {},
@@ -103,7 +113,7 @@ return {
 				lualine_y = {
 					{ "filetype", icon_only = false },
 				},
-				lualine_z = { "LineNoIndicator", "location" },
+				lualine_z = { line_no_indicator, "location" },
 			},
 			tabline = {},
 			extensions = {
