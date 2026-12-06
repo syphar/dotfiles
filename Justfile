@@ -198,7 +198,7 @@ update-git-repo REPO:
                 echo "upstream merge failed, but ok"
             fi
         fi
-        git branch -v | grep "\[gone\]" | awk '{print $1}' | xargs git branch -D || echo "failed, but ok"
+        git branch -v | grep "\[gone\]" | awk '{print $1}' | xargs -r git branch -D || echo "failed, but ok"
     fi
 
     ~/bin/rebuild_tags.sh
