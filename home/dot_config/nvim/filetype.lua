@@ -2,12 +2,9 @@ vim.filetype.add({
 	extension = {
 		crs = "rust",
 		soql = "soql",
-		tl = "teal",
-		kdl = "kdl",
 	},
 	filename = {
 		[".sqlfluff"] = "cfg",
-		["Justfile"] = "just",
 		["Caddyfile"] = "caddyfile",
 		["docker-bake.hcl"] = "hcl.docker-bake",
 		["docker-bake.json"] = "json.docker-bake",
@@ -15,7 +12,6 @@ vim.filetype.add({
 		["docker-bake.override.json"] = "json.docker-bake",
 		["poetry.lock"] = "toml",
 		["nginx.conf.erb"] = "nginx",
-		[".luacheckrc"] = "lua",
 		[".envrc"] = "direnv",
 	},
 	pattern = {
