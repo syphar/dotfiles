@@ -7,10 +7,6 @@ setlocal colorcolumn=89
 
 setlocal suffixesadd+=.py,__init__.py
 
-" DashKeywords python3 django
-
-
-
 lua << EOF
 vim.keymap.set("n", "<leader>w", function()
 	-- choose from files inside current virtualenv
