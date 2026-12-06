@@ -16,8 +16,9 @@
 ## Structure
 
 - `config.fish` is the startup entrypoint. It sources `aliases.fish`,
-  `key_bindings.fish`, `environment.fish`, and `colors.fish` in that order
-  before `starship init fish | source`.
+  `key_bindings.fish` and `environment.fish`, then loads the Kanagawa colors from
+  `themes/kanagawa.theme` (`fish_config theme choose`), before
+  `starship init fish | source`.
 - `functions/*.fish` are Fish autoloaded functions. Keep the filename identical
   to the function name, or Fish autoload will stop working.
 - `conf.d/*.fish` is for plugin/runtime auto-load snippets; current plugin set

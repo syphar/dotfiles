@@ -1,7 +1,10 @@
 source $__fish_config_dir/aliases.fish
 source $__fish_config_dir/key_bindings.fish
 source $__fish_config_dir/environment.fish
-source $__fish_config_dir/colors.fish
+# theme files with [dark]/[light] sections need fish >= 4.3; older fish (server) keeps its defaults
+if test (string split -f1 . $version) -ge 4
+    fish_config theme choose kanagawa --color-theme=dark 2>/dev/null
+end
 
 # before starship/zoxide, which are installed via mise
 mise activate fish | source
