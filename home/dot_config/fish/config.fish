@@ -9,7 +9,6 @@ end
 # before starship/zoxide, which are installed via mise
 mise activate fish | source
 
-# has to be here, otherwise async-prompt doesn't work
 starship init fish | source
 
 # hide greeting
