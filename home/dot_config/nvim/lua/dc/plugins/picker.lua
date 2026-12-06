@@ -73,6 +73,7 @@ return {
 			},
 			{ "<leader>f", fzf("lsp_document_symbols") },
 			{ "<leader>F", fzf("tags") },
+			{ "<leader>w", fzf("lsp_live_workspace_symbols") },
 			{ "<leader>m", fzf("buffers") },
 			{ "<leader>ht", fzf("helptags") },
 			-- globs after ` -- `, e.g. `foo -- *.lua !*spec*`
