@@ -3,8 +3,6 @@ return {
 	version = "^9",
 	ft = { "rust" },
 	config = function()
-		local cfg = require("dc.lsp")
-
 		vim.lsp.on_type_formatting.enable()
 
 		vim.g.rustaceanvim = {
@@ -13,10 +11,10 @@ return {
 					auto_focus = true,
 				},
 			},
+			-- capabilities and keymaps come from vim.lsp.config("*") and the LspAttach autocmd in dc.lsp,
+			-- but rustaceanvim doesn't pick up `flags` from "*"
 			server = {
-				flags = cfg.global_flags(),
-				capabilities = cfg.capabilities(),
-				on_attach = cfg.lsp_on_attach_without_semantic_highlighting,
+				flags = { debounce_text_changes = vim.o.updatetime },
 				settings = {
 					["rust-analyzer"] = {
 						files = {
