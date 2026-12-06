@@ -381,12 +381,4 @@ return {
 			{ "<leader>td", "<cmd>TodoTelescope<cr>", "n" },
 		},
 	},
-	{
-		"syphar/python-docs.nvim",
-		dependencies = { "nvim-telescope/telescope.nvim" },
-		cmd = { "Telescope" },
-		config = function()
-			require("telescope").load_extension("python_docs")
-		end,
-	},
 }
