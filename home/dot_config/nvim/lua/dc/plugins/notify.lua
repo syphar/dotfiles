@@ -6,6 +6,11 @@ vim.notify = function(...)
 	return vim.notify(...)
 end
 
+-- same name as nvim-notify's history command
+vim.api.nvim_create_user_command("Notifications", function()
+	require("mini.notify").show_history()
+end, { desc = "Show notification history" })
+
 return {
 	"nvim-mini/mini.notify",
 	version = false,
