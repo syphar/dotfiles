@@ -58,9 +58,14 @@ update-system:
     # Terra excludes 1password*, mise*, ghostty* (see repos.override.d).
     sudo dnf upgrade --refresh -y --best
     flatpak update -y
+    just update-appimages
     mise upgrade
     # restart systemd services etc after update
     sudo needrestart -r a
+
+update-appimages:
+    # only apps with an update source; running apps are skipped (no --force)
+    flatpak run it.mijorus.gearlever --update --all --yes || echo "appimage update failed, but ok"
 
 update-claude-desktop:
     # unofficial installer (github.com/ajithakdev/claude-desktop-rpm), its own timer is off
