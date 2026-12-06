@@ -1,37 +1,22 @@
 return {
-	{
-		-- jump between vim and tmux splits with C+hjkl
-		"numToStr/Navigator.nvim",
-		config = true,
-		keys = {
-			{
-				"<C-h>",
-				function()
-					require("Navigator").left()
-				end,
-			},
-			{
-				"<C-k>",
-				function()
-					require("Navigator").up()
-				end,
-			},
-			{
-				"<C-l>",
-				function()
-					require("Navigator").right()
-				end,
-			},
-			{
-				"<C-j>",
-				function()
-					require("Navigator").down()
-				end,
-			},
-		},
+	-- move/resize between vim and tmux splits with C-hjkl / M-hjkl
+	"smart-splits-nvim/smart-splits.nvim",
+	version = "^3",
+	lazy = false, -- must load at startup so tmux sees @pane-is-vim
+	dependencies = {
+		{ "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
 	},
-	{ --easily resize vim and tmux panes through meta+hjkl
-		"RyanMillerC/better-vim-tmux-resizer",
-		event = "VeryLazy",
+	opts = {
+		mux = { backend = "smart-splits-backend-tmux" },
+	},
+	keys = {
+		{ "<C-h>", function() require("smart-splits").move_cursor_left() end },
+		{ "<C-j>", function() require("smart-splits").move_cursor_down() end },
+		{ "<C-k>", function() require("smart-splits").move_cursor_up() end },
+		{ "<C-l>", function() require("smart-splits").move_cursor_right() end },
+		{ "<M-h>", function() require("smart-splits").resize_left() end },
+		{ "<M-j>", function() require("smart-splits").resize_down() end },
+		{ "<M-k>", function() require("smart-splits").resize_up() end },
+		{ "<M-l>", function() require("smart-splits").resize_right() end },
 	},
 }
