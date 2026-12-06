@@ -1,13 +1,11 @@
 return {
 	{ "tpope/vim-projectionist", event = "VeryLazy" },
-	{ "tpope/vim-unimpaired",    event = "VeryLazy" },
 
 	-- general plugins
 	{ --jump to last edited line in files
 		"farmergreg/vim-lastplace",
 		event = { "BufRead", "BufWinEnter" },
 	},
-	{ "tpope/vim-repeat",                 event = "VeryLazy" },
 
 	{
 		"Saecki/crates.nvim",
