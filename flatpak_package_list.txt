@@ -6,6 +6,8 @@ flathub	com.mattjakeman.ExtensionManager
 flathub	com.slack.Slack
 flathub	fm.reaper.Reaper
 flathub	io.github.lullabyX.sone
+flathub	io.sourceforge.clonekeenplus
+flathub	it.mijorus.gearlever
 flathub	md.obsidian.Obsidian
 flathub	org.gnome.World.PikaBackup
 flathub	org.zulip.Zulip
