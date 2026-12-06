@@ -4,10 +4,6 @@ local opts = { silent = true }
 vim.keymap.set("n", "}", [[:<C-u>execute "keepjumps norm! " . v:count1 . "}"<CR>]], opts)
 vim.keymap.set("n", "{", [[:<C-u>execute "keepjumps norm! " . v:count1 . "{"<CR>]], opts)
 
--- Y should be yank until the end of the line
--- see :help Y
-vim.keymap.set({ "n", "v", "o" }, "Y", "y$")
-
 -- turn off search highlight
 vim.keymap.set("n", "<leader><space>", ":nohlsearch<CR>")
 
