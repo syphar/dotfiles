@@ -44,6 +44,14 @@ function create-worktree --argument-names branch_name
         end
     end
 
+    # personal (untracked) hk config: link it so the shared hk hooks work here too
+    if test -f "$main_repo/hk.pkl"; and not test -e "$worktree_path/hk.pkl"
+        command ln -s "$main_repo/hk.pkl" "$worktree_path/hk.pkl"; or begin
+            echo "create-worktree: failed to link hk.pkl" >&2
+            return 1
+        end
+    end
+
     if test "$main_repo" = $HOME/src/rust-lang/docs.rs; and test -f "$worktree_path/.env"
         command env-free-ports --file "$worktree_path/.env" \
             DOCSRS_POSTGRES_PORT DOCSRS_S3_PORT DOCSRS_S3_CONSOLE_PORT DOCSRS_WEB_PORT; or begin

@@ -232,6 +232,12 @@ update-git-worktree REPO:
         fi
     fi
 
+    # personal (untracked) hk config from the main repo, so the shared hk hooks work here too
+    main="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+    if [ -f "$main/hk.pkl" ] && [ ! -e hk.pkl ]; then
+        ln -s "$main/hk.pkl" hk.pkl
+    fi
+
     ~/bin/rebuild_tags.sh
 
 link-docsrs-agents:
