@@ -364,7 +364,7 @@ return {
 					if is_inside_working_tree then
 						require("telescope.builtin").git_files({ show_untracked = true })
 					else
-						require("telescope.builtin").find_files({})
+						require("telescope.builtin").find_files({ follow = true })
 					end
 				end,
 				"n",
