@@ -10,17 +10,9 @@ setlocal suffixesadd+=.py,__init__.py
 lua << EOF
 vim.keymap.set("n", "<leader>w", function()
 	-- choose from files inside current virtualenv
-	require("telescope.builtin").find_files({
-		path_display = { "smart" },
-		find_command = {
-			"fd",
-			"--type",
-			"f",
-			"--hidden",
-			"--no-ignore",
-			[[.*\.pyi?$]],
-			vim.env.VIRTUAL_ENV,
-		},
+	require("fzf-lua").files({
+		cwd = vim.env.VIRTUAL_ENV,
+		fd_opts = [[--color=never --type f --hidden --no-ignore '.*\.pyi?$']],
 	})
 end, { buffer = true, silent = true })
 EOF

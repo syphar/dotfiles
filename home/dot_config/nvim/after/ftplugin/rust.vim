@@ -10,7 +10,7 @@ let g:rust_fold=0
 
 lua << EOF
 vim.keymap.set("n", "<leader>w", function()
-    require("telescope.builtin").lsp_dynamic_workspace_symbols()
+    require("fzf-lua").lsp_live_workspace_symbols()
 end, { buffer = true, silent = true })
 vim.keymap.set("n", "gh", function()
     require("rustaceanvim.commands.external_docs")()
