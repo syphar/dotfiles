@@ -1,0 +1,5 @@
+[lockscreen]
+transition = []
+blur_intensity = 0.0
+tint_intensity = 0.0
+blurred_desktop = false
