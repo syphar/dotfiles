@@ -17,7 +17,6 @@ return {
 	-- specific file types
 	{ "isobit/vim-caddyfile",             ft = "caddyfile" },
 	{ "pest-parser/pest.vim",             ft = "pest" },
-	{ "dag/vim-fish",                     ft = "fish" },
 	{ "varnishcache-friends/vim-varnish", ft = "vcl" },
 
 	-- generic software dev stuff
@@ -40,10 +39,6 @@ return {
 		"direnv/direnv.vim",
 		event = "VeryLazy",
 	},
-
-	{ "udalov/kotlin-vim",             ft = { "kotlin" } },
-	{ "teal-language/vim-teal",        ft = { "teal" } },
-	{ "Vimjas/vim-python-pep8-indent", ft = { "python" } },
 
 	{ "neovim/nvim-lspconfig",         lazy = true },
 	{ "ray-x/lsp_signature.nvim",      lazy = true },
