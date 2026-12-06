@@ -83,7 +83,7 @@ function cfg.capabilities()
 	if capabilities.workspace then
 		capabilities.workspace.didChangeWatchedFiles = nil
 	end
-	return require("cmp_nvim_lsp").default_capabilities(capabilities)
+	return require("blink.cmp").get_lsp_capabilities(capabilities)
 end
 
 function cfg.global_flags()
