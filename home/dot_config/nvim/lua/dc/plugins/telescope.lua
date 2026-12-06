@@ -252,16 +252,7 @@ return {
 		dependencies = {
 			{ "nvim-lua/plenary.nvim" },
 			{ "nvim-telescope/telescope-fzf-native.nvim",    build = "make" },
-			{ "nvim-telescope/telescope-live-grep-args.nvim" },
-			{ "nvim-telescope/telescope-ui-select.nvim" },
 		},
-		init = function()
-			-- lazy-load telescope on first vim.ui.select; the ui-select extension replaces this function
-			vim.ui.select = function(...)
-				require("telescope")
-				return vim.ui.select(...)
-			end
-		end,
 		config = function()
 			local config_with_preview = {
 				layout_config = {
@@ -309,7 +300,7 @@ return {
 				},
 			})
 
-			for _, ext in ipairs({ "fzf", "ui-select" }) do
+			for _, ext in ipairs({ "fzf" }) do
 				require("telescope").load_extension(ext)
 			end
 		end,
@@ -317,58 +308,6 @@ return {
 		keys = {
 			{ "<leader>f", telescope_treesitter_tags, "n" },
 			{ "<leader>F", telescope_project_tags,    "n" },
-			{
-				"<leader>m",
-				function()
-					require("telescope.builtin").buffers()
-				end,
-				"n",
-			},
-			{
-				"<leader>ht",
-				function()
-					require("telescope.builtin").help_tags()
-				end,
-				"n",
-			},
-
-			{
-				"<leader>rg",
-				function()
-					-- require("telescope.builtin").live_grep({ debounce = 100 })
-					require("telescope").extensions.live_grep_args.live_grep_args({
-						debounce = 100,
-						additional_args = function()
-							return {
-								"--hidden",
-								"--glob=!.git/*",
-								"--glob=!**/.git/*",
-							}
-						end,
-					})
-				end,
-				"n",
-			},
-
-			{
-				"<C-P>",
-				function()
-					-- pick from git-files if inside git repository,
-					-- otherwise use find_files from the current project root
-					local path = vim.api.nvim_buf_get_name(0)
-					if path == "" then
-						path = vim.uv.cwd()
-					end
-					local is_inside_working_tree = vim.fs.find({ ".git" }, { path = path, upward = true })[1]
-
-					if is_inside_working_tree then
-						require("telescope.builtin").git_files({ show_untracked = true })
-					else
-						require("telescope.builtin").find_files({ follow = true })
-					end
-				end,
-				"n",
-			},
 		},
 	},
 	{
