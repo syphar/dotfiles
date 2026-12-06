@@ -187,6 +187,7 @@ tombi = "latest" # TOML language server/formatter/linter
 harper-ls = "latest" # grammar/spelling language server
 fd = "latest"
 rg = "latest"
+gitui = "latest"
 
 [settings.cargo]
 binstall = true
