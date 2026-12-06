@@ -309,7 +309,7 @@ return {
 				},
 			})
 
-			for _, ext in ipairs({ "fzf", "notify", "ui-select" }) do
+			for _, ext in ipairs({ "fzf", "ui-select" }) do
 				require("telescope").load_extension(ext)
 			end
 		end,
