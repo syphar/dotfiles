@@ -42,7 +42,9 @@ daily-update-server:
     mise upgrade
     if command -v rustup >/dev/null; then rustup update; fi
 
-    just update-fish
+    # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
+    # per-machine state (fish_variables) doesn't know them here
+    just clean-fish
     just update-vim
 
     # update tmux plugins
