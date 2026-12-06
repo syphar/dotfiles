@@ -7,7 +7,7 @@ return {
 		{
 			"<leader>gq",
 			function()
-				require("conform").format({ async = true, lsp_fallback = true, timeout_ms = TIMEOUT })
+				require("conform").format({ async = true, lsp_format = "fallback", timeout_ms = TIMEOUT })
 			end,
 			mode = "",
 		},
