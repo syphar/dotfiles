@@ -33,6 +33,8 @@ return {
 				}
 			end,
 			fzf_opts = { ["--layout"] = "default" },
+			-- like telescope's <C-q>: send all results to quickfix (enter on multiple = qf)
+			keymap = { fzf = { true, ["ctrl-q"] = "select-all+accept" } },
 			files = { hidden = false },
 			git = {
 				files = { cmd = "git ls-files --exclude-standard --cached --others" },
