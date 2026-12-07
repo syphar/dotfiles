@@ -1,6 +1,7 @@
 vim.filetype.add({
 	extension = {
 		crs = "rust",
+		goml = "goml",
 		soql = "soql",
 	},
 	filename = {
