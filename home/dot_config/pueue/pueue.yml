@@ -1,0 +1,10 @@
+# all other settings use pueue's defaults; restart pueued after changes:
+# systemctl --user restart pueued
+daemon:
+  # notify on any non-success result except a manual kill
+  # shortcut: {{ command }} is pasted raw, a `"` in it breaks the quoting; use a script if that bites
+  callback: |
+    case "{{ result }}" in
+      Success|Killed) ;;
+      *) notify-send -u critical "pueue task {{ id }}: {{ result }}" "{{ command }}" ;;
+    esac
