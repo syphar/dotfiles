@@ -89,7 +89,7 @@ keybindings:
           command: >
             pueue add --label "approve+merge {{.RepoName}}#{{.PrNumber}}" --
             "gh pr review --repo {{.RepoName}} --approve {{.PrNumber}} &&
-            gh pr merge --repo {{.RepoName}} --rebase {{.PrNumber}}"
+            gh pr merge --repo {{.RepoName}} --rebase --auto {{.PrNumber}}"
 repoPaths: {}
 theme:
     ui:
