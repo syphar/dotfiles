@@ -11,7 +11,13 @@ keeps empty files, `private_` means mode 600). Shell and tool configs live under
 installed CLI tools are declared in `home/dot_config/mise/config.toml`.
 Reusable command-line helpers live in `home/bin/`. Top-level files such as the
 Justfile and the package lists drive installs and maintenance tasks and are not
-deployed. Subdirectories may carry their own `AGENTS.md` (e.g.
+deployed.
+
+All config changes go through this repo: edit the file under `home/`, never the
+file in `$HOME` directly, and never copy files into `$HOME` by hand. Most deployed
+files are symlinks into `home/`, so edits are live at once. For a new file, run
+`chezmoi apply <target path>` so chezmoi creates the symlink; if a target already
+exists as a plain file, move its content into `home/` first. Subdirectories may carry their own `AGENTS.md` (e.g.
 `home/dot_config/fish/`); follow it for files there.
 
 ## Build, Test, and Development Commands
@@ -48,7 +54,9 @@ checks.
 ## Commit & Pull Request Guidelines
 
 Follow Conventional Commits, e.g. `docs(dotfiles): add repository guide` or
-`fish: new rust playground`. Keep commits focused and leave the worktree clean.
+`fish: new rust playground`. Commit each logical change on its own as soon as it
+is done (e.g. installing a tool and wiring it into tmux are two commits); don't
+batch unrelated changes. Leave the worktree clean.
 PRs should summarize the affected tools or configs, note any manual follow-up,
 and include screenshots only for visible UI changes such as terminal theme or
 editor appearance updates.
