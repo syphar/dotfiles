@@ -1,0 +1,10 @@
+[Unit]
+Description=Pueue Daemon - CLI process scheduler and manager
+
+[Service]
+# mise shim: stays valid across `mise upgrade`, unlike the versioned install dir
+ExecStart=%h/.local/share/mise/shims/pueued -vv
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

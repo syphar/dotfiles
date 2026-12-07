@@ -42,6 +42,7 @@ cargo-binstall = "latest"
 "cargo:microserver" = "latest"
 "cargo:mini-redis" = "latest"
 "cargo:presenterm" = "latest"
+"cargo:pueue" = "latest" # pueue + pueued; daemon via ~/.config/systemd/user/pueued.service
 "cargo:runiq" = "latest"
 "cargo:sqlx-cli" = "latest"
 "cargo:sqruff" = "latest"
