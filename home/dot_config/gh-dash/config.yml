@@ -85,9 +85,11 @@ keybindings:
     prs:
         - key: V
           name: approve + rebase-merge
+          # queued in pueue so gh-dash doesn't block; failures show up as a notification
           command: >
-            gh pr review --repo {{.RepoName}} --approve {{.PrNumber}} &&
-            gh pr merge --repo {{.RepoName}} --rebase {{.PrNumber}}
+            pueue add --label "approve+merge {{.RepoName}}#{{.PrNumber}}" --
+            "gh pr review --repo {{.RepoName}} --approve {{.PrNumber}} &&
+            gh pr merge --repo {{.RepoName}} --rebase {{.PrNumber}}"
 repoPaths: {}
 theme:
     ui:
