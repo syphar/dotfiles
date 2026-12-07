@@ -30,7 +30,7 @@ leave the repository in a clean state.
   `build`, `ci`, `style`
 - Scope is optional but encouraged when the change is localized.
 - Keep the subject in the imperative mood and under about 72 characters.
-- Add a short body when the reason is not obvious from the subject.
+- Title only: no commit body. Context goes into the PR description.
 - Prefer multiple small commits over one large commit when a session contains
   distinct units of work.
 
@@ -64,8 +64,18 @@ branch.
 
 - Use the repository's usual PR title and body style when it is clear from
   existing PRs.
+- The PR title and description carry the context the commits leave out: what
+  changed, why, and how it was tested.
 - Do not create a PR if the user explicitly asked you not to, or if the work is
   clearly not ready to review.
+
+## Prose
+
+For prose others will read (PR descriptions, issues, docs, messages):
+
+- Write in a personal voice, as I would write it myself.
+- Be concise: say it once, cut filler.
+- Then run it through the `humanizer` skill, if available, to remove AI tells.
 
 ## RTK
 
