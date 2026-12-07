@@ -81,7 +81,13 @@ defaults:
                 width: 20
                 hidden: true
     refetchIntervalMinutes: 30
-keybindings: {}
+keybindings:
+    prs:
+        - key: V
+          name: approve + rebase-merge
+          command: >
+            gh pr review --repo {{.RepoName}} --approve {{.PrNumber}} &&
+            gh pr merge --repo {{.RepoName}} --rebase {{.PrNumber}}
 repoPaths: {}
 theme:
     ui:
