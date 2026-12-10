@@ -165,6 +165,10 @@ prune-zoxide:
 update-fish: clean-fish
     # update fisher
     fish -c "fisher update"
+    # fisher rewrites plugin files as plain copies: pull them into the repo, then re-symlink.
+    # shortcut: files of removed plugins stay in the repo, delete them by hand
+    fish -c 'for v in (set -n | string match -r "^_fisher_.+_files\$"); printf "%s\n" $$v; end' | xargs chezmoi add
+    fish -c 'for v in (set -n | string match -r "^_fisher_.+_files\$"); printf "%s\n" $$v; end' | xargs chezmoi apply
 
 clean-fish:
     rm -f ~/.config/fish/fishd.tmp.*
