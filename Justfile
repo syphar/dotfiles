@@ -149,7 +149,7 @@ build-docs-rs-mcp:
 
     git checkout main
     git ff
-    cargo build --release
+    cargo install --path . --locked
 
 prune-zoxide:
     #!/usr/bin/env nu
