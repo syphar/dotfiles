@@ -17,7 +17,10 @@ All config changes go through this repo: edit the file under `home/`, never the
 file in `$HOME` directly, and never copy files into `$HOME` by hand. Most deployed
 files are symlinks into `home/`, so edits are live at once. For a new file, run
 `chezmoi apply <target path>` so chezmoi creates the symlink; if a target already
-exists as a plain file, move its content into `home/` first. Subdirectories may carry their own `AGENTS.md` (e.g.
+exists as a plain file, move its content into `home/` first. Symlink mode
+does not cover `executable_`, `private_` or template files: chezmoi copies
+those, so after editing one run `chezmoi apply <target path>`, or the next
+`just dotfiles` (`chezmoi re-add`) copies the stale target back over your edit. Subdirectories may carry their own `AGENTS.md` (e.g.
 `home/dot_config/fish/`); follow it for files there.
 
 ## Build, Test, and Development Commands
