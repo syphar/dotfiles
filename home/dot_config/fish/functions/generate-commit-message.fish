@@ -1,4 +1,4 @@
-function generate-commit-message --description 'Generate a commit message for staged changes with Codex'
+function generate-commit-message --description 'Generate a commit message for staged changes with Claude'
     command git rev-parse --git-dir >/dev/null 2>&1
     or begin
         echo "generate-commit-message: not inside a git repository" >&2
@@ -22,7 +22,7 @@ function generate-commit-message --description 'Generate a commit message for st
 Staged diff:
 $diff"
 
-    set -l message (printf '%s' "$prompt" | codex-last-message | string collect)
+    set -l message (printf '%s' "$prompt" | claude-last-message | string collect)
     or return $status
 
     printf '%s\n' "$message"
