@@ -3,8 +3,17 @@
 set profile "$argv[1]"
 set layout "$HOME/.config/tmuxp/$profile.yaml"
 
-# no -s: libtmux rejects session names with periods (e.g. docs.rs); -a targets the attached session anyway
-set initial_window (tmux display-message -p '#{window_id}')
-and tmuxp load -a "$layout"
-and tmux kill-window -t "$initial_window"
+set session (tmux display-message -p '#{session_id}')
+and set name (tmux display-message -p '#S')
+and set initial_window (tmux display-message -p '#{window_id}')
+or exit 1
 
+# libtmux rejects session names with periods (sesh names sessions after dirs like docs.rs),
+# so load under a temporary name and restore it afterwards
+tmux rename-session -t "$session" "tmuxp-load-$fish_pid"
+tmuxp load -a "$layout"
+set load_status $status
+tmux rename-session -t "$session" "$name"
+
+test $load_status -eq 0
+and tmux kill-window -t "$initial_window"
