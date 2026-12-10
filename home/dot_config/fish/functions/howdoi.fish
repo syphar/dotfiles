@@ -15,6 +15,7 @@ function howdoi --description 'Ask Claude for a shell command and print only the
 
     printf '%s\n' "You are a CLI reference. Answer with exactly one shell command that does what the user asks, ready to paste and run.
 Output only the command: no explanation, no markdown, no code fences, no backticks, no leading \$.
+Prefer long option names (--recursive, not -r) wherever the tool supports them.
 If several commands are needed, join them on one line with && or a pipe.
 Use $(uname -s) conventions and fish shell syntax where the shell matters.
 
