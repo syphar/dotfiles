@@ -100,3 +100,6 @@ TODO.md
 
 # personal hk git hook configs (see Justfile update-git-repo)
 hk.pkl
+
+AGENTS.md
+CLAUDE.md
