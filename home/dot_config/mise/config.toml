@@ -192,6 +192,7 @@ rg = "latest"
 gitui = "latest"
 dust = "latest"
 carapace = "latest"
+hyperfine = "latest"
 
 [settings.cargo]
 binstall = true
