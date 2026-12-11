@@ -191,6 +191,7 @@ fd = "latest"
 rg = "latest"
 gitui = "latest"
 dust = "latest"
+carapace = "latest"
 
 [settings.cargo]
 binstall = true

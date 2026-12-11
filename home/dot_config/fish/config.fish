@@ -27,6 +27,9 @@ if status --is-interactive
         bind -M insert -e . ! '$' '*'
     end
 
+    set -Ux CARAPACE_BRIDGES 'zsh,fish,bash,inshellisense' # optional
+    carapace _carapace | source
+
     direnv hook fish | source
 
     zoxide init fish --cmd cd | source
