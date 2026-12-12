@@ -97,7 +97,7 @@ vim.opt.formatoptions = {
 	c = true, -- autoformat comment using textwidth
 	o = false, -- don't insert comment leader on pressing o
 	a = false, -- don't autoformat. Enabled filetype specific
-	[1] = true, -- indent of the first line of the paragraph defines further indent
+	["1"] = true, -- indent of the first line of the paragraph defines further indent
 }
 
 vim.opt.laststatus = 3
