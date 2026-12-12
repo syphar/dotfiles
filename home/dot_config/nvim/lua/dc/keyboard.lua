@@ -150,12 +150,15 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
 	command = "copen",
 })
 
--- disable ex mode mappings, I always end up
--- in ex-mode and never need it. Then I have
--- to remember how to exit it.
+-- disable the command-line window mapping, I always end up
+-- there by accident and never need it.
 -- https://vi.stackexchange.com/q/457/27498
 vim.cmd("map q: <Nop>")
-vim.cmd("nnoremap Q <nop>")
+
+-- clear multicursors (see :h multicursor), the default <C-l> is used by smart-splits
+vim.keymap.set("n", "<leader>Q", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
 
 -- ; as <C-w> to quickly reach window/split control
 vim.keymap.set("n", ";", "<C-w>")
