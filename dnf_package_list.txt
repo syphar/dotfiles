@@ -321,6 +321,7 @@ passwdqc
 patch
 pavucontrol
 pciutils
+perf
 perl-FindBin
 perl-IPC-Cmd
 pinentry-gnome3
