@@ -1,0 +1,9 @@
+{
+  "sidebar": {
+    "position": "right",
+    "width": 18
+  },
+  "notifications": {
+    "enabled": true
+  }
+}
