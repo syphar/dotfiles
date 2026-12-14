@@ -1,0 +1,59 @@
+[
+  // {
+  //   "bindings": {
+  //     "cmd-shift-enter": "workspace::ToggleZoom"
+  //   }
+  // },
+  {
+    "context": "Dock",
+    "bindings": {
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w j": "workspace::ActivatePaneDown"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-d": "pane::SplitDown",
+      "cmd-d": "pane::SplitRight",
+      "ctrl-p": null
+    }
+  },
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "g c c": "editor::ToggleComments",
+      ", g b": "git::Blame",
+      ", f": "outline::Toggle",
+      ", F": "project_symbols::Toggle"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "g c": "editor::ToggleComments"
+    }
+  },
+  {
+    "context": "Pane",
+    "bindings": {
+      "cmd-shift-d": "pane::SplitDown",
+      "cmd-d": "pane::SplitRight"
+    }
+  },
+  {
+    "context": "Workspace",
+    "use_key_equivalents": true,
+    "bindings": {
+      "ctrl-p": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "cmd-t": "workspace::NewTerminal"
+    }
+  }
+]
