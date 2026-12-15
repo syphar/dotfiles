@@ -6,8 +6,13 @@ windows = []
 [[session]] 
 name = "dotfiles" 
 path = "~/src/dotfiles"
-windows = [] 
 startup_command = "clear"
+panes = ["claude"]
+layout = "main-vertical"
+
+[[pane]]
+name = "claude"
+startup_command = "claude"
 
 [[wildcard]]
 pattern = "~/.config/**"
