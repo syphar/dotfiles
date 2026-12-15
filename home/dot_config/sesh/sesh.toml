@@ -8,7 +8,7 @@ name = "dotfiles"
 path = "~/src/dotfiles"
 startup_command = "clear"
 panes = ["claude"]
-layout = "main-vertical"
+layout = "even-horizontal"
 
 [[pane]]
 name = "claude"
