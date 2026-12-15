@@ -33,18 +33,6 @@ detect_env_vars = [
 [gcloud.project_aliases]
 philip-crockett-test-382714 = '⭘ backup-test'
 
-[custom.heroku]
-shell = ["luajit", "-"]
-description = "currently active Heroku app and logged in user"
-command = """
-dofile(os.getenv("HOME") .. "/bin/starship_heroku.lua")
-"""
-when = true
-symbol = " "
-format = "[($symbol$output )]($style)"
-style = "purple"
-
-
 [python]
 format = '[${symbol}${pyenv_prefix}${version} ]($style)'
 symbol = " "
