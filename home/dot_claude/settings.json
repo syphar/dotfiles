@@ -16,6 +16,16 @@
       "Bash(cargo check *)",
       "Bash(cargo clippy *)"
     ],
+    "deny": [
+      "mcp__cratesio-mcp__get_crate_docs",
+      "mcp__cratesio-mcp__get_doc_item",
+      "mcp__cratesio-mcp__search_docs",
+      "mcp__cratesio-mcp__get_crate_readme",
+      "mcp__cratesio-mcp__get_crate_features",
+      "mcp__cratesio-mcp__get_dependencies",
+      "mcp__cratesio-mcp__get_crate_changelog",
+      "mcp__cratesio-mcp__get_crate_version"
+    ],
     "defaultMode": "auto"
   },
   "model": "sonnet",
