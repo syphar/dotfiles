@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Eject USB disks
+Comment=Unmount, lock and power off all removable disks
+Icon=media-eject
+Exec=sh -c "udiskie-umount -a -d && notify-send 'Disks ejected' 'Safe to unplug' || notify-send -u critical 'Eject failed' 'A disk may still be in use'"
+Terminal=false
+Categories=Utility;
