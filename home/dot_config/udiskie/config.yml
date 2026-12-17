@@ -6,3 +6,6 @@ device_config:
   # DATA
   - id_uuid: 0f5faf10-d507-47ba-90c9-9e1c2dd73ae0
     keyfile: /home/syphar/.local/share/luks/data.key
+  # PONG
+  - id_uuid: 5fa29ab2-4112-41bd-b1a8-889f027691aa
+    keyfile: /home/syphar/.local/share/luks/pong.key
