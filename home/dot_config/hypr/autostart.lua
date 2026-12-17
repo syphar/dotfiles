@@ -11,6 +11,7 @@ local programs = require("programs")
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd("noctalia")
+	hl.exec_cmd("udiskie")
 	-- hl.exec_cmd("/usr/bin/mise exec -- librepods --start-minimized")
 	hl.exec_cmd("dropbox start -i")
 	hl.exec_cmd("/opt/1Password/1password --silent")

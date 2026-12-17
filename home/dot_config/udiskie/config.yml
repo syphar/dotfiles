@@ -1,0 +1,8 @@
+# Key files live outside this repo; add each to its disk with `cryptsetup luksAddKey`.
+device_config:
+  # PING
+  - id_uuid: f7ad2326-ecdc-47b4-83f8-460bac9e65bf
+    keyfile: /home/syphar/.local/share/luks/ping.key
+  # DATA
+  - id_uuid: 0f5faf10-d507-47ba-90c9-9e1c2dd73ae0
+    keyfile: /home/syphar/.local/share/luks/data.key
