@@ -347,6 +347,7 @@ ptyxis
 python3-neovim
 qcom-wwan-firmware
 qemu-guest-agent
+qemu-user-static
 qt6-qtbase
 qt6-qtbase-gui
 qt6-qtdeclarative
