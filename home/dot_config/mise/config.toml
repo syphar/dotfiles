@@ -193,8 +193,13 @@ gitui = "latest"
 dust = "latest"
 carapace = "latest"
 hyperfine = "latest"
+"npm:@mermaid-js/mermaid-cli" = "latest"
+mermaid-ascii = "latest"
 
 [settings.cargo]
 binstall = true
 binstall_native = true
 binstall_quickinstall = true
+
+[env]
+PUPPETEER_EXECUTABLE_PATH = "/home/syphar/.cache/puppeteer/chrome-headless-shell/linux-158.0.8127.91/chrome-headless-shell-linux64/chrome-headless-shell"

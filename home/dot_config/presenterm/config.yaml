@@ -1,0 +1,6 @@
+options:
+  end_slide_shorthand: true
+mermaid:
+  scale: 4
+defaults:
+  image_protocol: kitty-local
