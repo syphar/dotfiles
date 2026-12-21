@@ -28,7 +28,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
   "hooks": {
     "SessionStart": [
       {
@@ -158,6 +157,5 @@
       "type": "url",
       "url": "https://mcp.grep.app"
     }
-  },
-  "advisorModel": "opus"
+  }
 }
