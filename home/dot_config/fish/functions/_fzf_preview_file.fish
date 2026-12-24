@@ -1,8 +1,9 @@
 # helper function for _fzf_search_directory and _fzf_search_git_status
-function _fzf_preview_file --description "Print a preview for the given file based on its file type."
-    # because there's no way to guarantee that _fzf_search_directory passes the path to _fzf_preview_file
-    # as one argument, we collect all the arguments into one single variable and treat that as the path
-    set -f file_path $argv
+function _fzf_preview_file --argument-names file_path --description "Print a preview for the given file based on its file type."
+    # prevent preview commands from mistaking the path for an option
+    if string match --quiet -- '-*' $file_path
+        set file_path ./$file_path
+    end
 
     if test -L "$file_path" # symlink
         # notify user and recurse on the target of the symlink, which can be any of these file types
@@ -15,15 +16,18 @@ function _fzf_preview_file --description "Print a preview for the given file bas
         _fzf_preview_file "$target_path"
     else if test -f "$file_path" # regular file
         if set --query fzf_preview_file_cmd
-            # need to escape quotes to make sure eval receives file_path as a single arg
-            eval "$fzf_preview_file_cmd '$file_path'"
+            # escape file_path so that eval treats it as a single arg and doesn't execute any of it
+            eval "$fzf_preview_file_cmd $(string escape -- $file_path)"
         else
-            bat --style=numbers --color=always "$file_path"
+            # Debian-based distros install bat as batcat, so check for batcat first.
+            # Fall back to "bat" for a clear error message.
+            set -f bat_cmd (command -v batcat || command -v bat || echo "bat")
+            $bat_cmd --style=numbers --color=always "$file_path"
         end
     else if test -d "$file_path" # directory
         if set --query fzf_preview_dir_cmd
             # see above
-            eval "$fzf_preview_dir_cmd '$file_path'"
+            eval "$fzf_preview_dir_cmd $(string escape -- $file_path)"
         else
             # -A list hidden files as well, except for . and ..
             # -F helps classify files by appending symbols after the file name
