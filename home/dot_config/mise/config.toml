@@ -195,6 +195,7 @@ carapace = "latest"
 hyperfine = "latest"
 "npm:@mermaid-js/mermaid-cli" = "latest"
 mermaid-ascii = "latest"
+"cargo:cargo-ward" = "latest"
 
 [settings.cargo]
 binstall = true
