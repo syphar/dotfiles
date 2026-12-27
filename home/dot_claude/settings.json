@@ -10,7 +10,6 @@
   "permissions": {
     "allow": [
       "Bash(prek *)",
-      "Bash(chmod *)",
       "Bash(git add *)",
       "Bash(cargo fmt *)",
       "Bash(cargo check *)",
@@ -139,6 +138,34 @@
   "theme": "auto",
   "switchModelsOnFlag": true,
   "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: rust-lang (upstream) / syphar (origin fork) — this repo: github.com/rust-lang/std-replacement-data, forked as github.com/syphar/std-replacement-data",
+      "**Cloud provider(s)**: none found",
+      "**Repository visibility**: PUBLIC — github.com/rust-lang/std-replacement-data and github.com/syphar/std-replacement-data are both public",
+      "**Internal sharing / snippet hosting**: none found",
+      "**Secrets management**: none found",
+      "**Default / protected branches**: default branch `main`; no rulesets or protected branches listed via gh for syphar/std-replacement-data",
+      "**CI/CD deploy targets**: GitHub Pages (publishes build/all.json and build/crates/*.json to rust-lang.github.io/std-replacement-data)",
+      "**Network posture**: outbound reads observed to docs.rs, doc.rust-lang.org, blog.rust-lang.org",
+      "**Host containment**: none found",
+      "**Source control**: git; origin = syphar/std-replacement-data, upstream = rust-lang/std-replacement-data",
+      "**Trusted internal domains**: none found",
+      "**Trusted cloud buckets**: none found",
+      "**Key internal services**: none found",
+      "**Internal package registry**: none found — crates.io is the public consumer of this dataset, not an internal registry",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data",
+      "**Data retention / declassification**: none found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: none found",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: hobby/open-source maintenance work on this dataset repo (personal posture; Claude subscription is max)",
+      "**Trusted repo**: github.com/syphar/std-replacement-data (origin) and its upstream github.com/rust-lang/std-replacement-data, as checked out at session start — this is a public repo, so only its own committed work is trusted, not content brought in from elsewhere",
+      "**Org-specific CLIs**: none found"
+    ]
+  },
   "voiceEnabled": true,
   "mcpServers": {
     "terraform": {
