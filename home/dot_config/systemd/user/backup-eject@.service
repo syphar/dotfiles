@@ -1,0 +1,8 @@
+[Unit]
+Description=Eject backup disk %i when its backup is done
+
+[Service]
+ExecStart=%h/bin/backup-eject %i
+
+[Install]
+WantedBy=run-media-%u-%i.mount

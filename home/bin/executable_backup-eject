@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Unmount and lock a backup disk once Pika Backup is done with it, so a stray
+# `rm -rf` can't reach the backups. Started by backup-eject@.service on mount.
+#
+# usage: backup-eject LABEL
+set -euo pipefail
+
+mnt="/run/media/$USER/$1"
+mapper=$(findmnt -no SOURCE "$mnt")        # /dev/mapper/luks-<uuid>
+luks_uuid="${mapper##*/luks-}"
+
+sleep 10m # give Pika time to start a due backup
+
+# Pika prunes after the backup and borg drops its lock in between, so only
+# unmount after 5 unlocked minutes. A busy disk refuses, then we start over.
+idle=0
+while mountpoint -q "$mnt"; do
+    if compgen -G "$mnt/backup-*/lock.*" >/dev/null; then
+        idle=0
+    elif ((++idle > 5)); then
+        udisksctl unmount -b "$mapper" && break
+        idle=0
+    fi
+    sleep 1m
+done
+
+# mapper is gone if the disk was unplugged or ejected by hand
+if [[ -e "$mapper" ]]; then
+    udisksctl lock -b "/dev/disk/by-uuid/$luks_uuid"
+fi
