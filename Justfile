@@ -28,7 +28,7 @@ daily-update:
     just update-vim
 
     # update tmux plugins
-    ./find_repos "$HOME/.tmux/plugins" | xargs -n 1 sh -c 'just update-git-repo $0 || exit 255'
+    ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
 
     (cd "$SRC_DIR/rust-lang/docs.rs" && clean-git-remotes origin upstream guillaumegomez)
 
@@ -49,18 +49,18 @@ daily-update-server:
     just update-vim
 
     # update tmux plugins
-    ./find_repos "$HOME/.tmux/plugins" | xargs -n 1 sh -c 'just update-git-repo $0 || exit 255'
+    ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
 
     if [ -d "$SRC_DIR" ]; then just update-git-repos update-git-worktrees; fi
 
 update-git-repos:
-    ./find_repos $SRC_DIR | xargs -n 1 sh -c 'just update-git-repo $0 || exit 255'
+    ./find_repos $SRC_DIR | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
 
 garbage-collect-git-repos:
-    ./find_repos $SRC_DIR | xargs -n 1 sh -c 'echo $0 && cd $0 && git gc --aggressive || exit 255'
+    ./find_repos $SRC_DIR | xargs -r -n 1 sh -c 'echo $0 && cd $0 && git gc --aggressive || exit 255'
 
 update-git-worktrees:
-    ./find_worktrees $SRC_DIR | xargs -n 1 sh -c 'just update-git-worktree $0 || exit 255'
+    ./find_worktrees $SRC_DIR | xargs -r -n 1 sh -c 'just update-git-worktree $0 || exit 255'
 
 update-generated-autocompletes:
     poetry completions fish > ~/.config/fish/completions/poetry.fish
