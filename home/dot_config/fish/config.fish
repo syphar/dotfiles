@@ -25,6 +25,9 @@ if status --is-interactive
         # and the handler that would re-add them when fish_key_bindings changes
         functions -e _puffer_fish_key_bindings
         bind -M insert -e . ! '$' '*'
+        # autopair needs fish 4 too; its keys are only bound at the first prompt, so
+        # dropping the handler is enough
+        functions -e _autopair_key_bindings
     end
 
     set -Ux CARAPACE_BRIDGES 'zsh,fish,bash,inshellisense' # optional
