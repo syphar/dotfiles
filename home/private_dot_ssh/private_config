@@ -33,6 +33,7 @@ Host rustvm-eu-1
   # germany / aarch64
   User gh-syphar
   HostName dev-desktop-eu-1.infra.rust-lang.org 
+  ForwardAgent yes
 
 # only where 1Password runs, elsewhere this would override a forwarded agent
 Match exec "test -S ~/.1password/agent.sock"
