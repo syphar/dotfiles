@@ -1,21 +1,19 @@
 #!/usr/bin/env bash
-# Set up a new machine, safe to re-run:
+# Set up a new rust-lang dev-desktop, safe to re-run:
 #   bash <(curl -fsSL https://raw.githubusercontent.com/syphar/dotfiles/main/machine-init)
 set -euo pipefail
 
-for cmd in curl git cc make tmux; do
+for cmd in curl gh git cc make tmux; do
     command -v "$cmd" >/dev/null || { echo "please install $cmd first" >&2; exit 1; }
 done
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 dotfiles="$HOME/src/dotfiles"
 
+gh auth status &>/dev/null || gh auth login --hostname github.com --git-protocol https
 # without a token, `mise install` runs into GitHub's anonymous rate limit
-if [ -z "${GITHUB_TOKEN:-}" ]; then
-    read -rsp "GitHub token (classic, no scopes; Enter to skip): " token
-    echo
-    if [ -n "$token" ]; then export GITHUB_TOKEN="$token"; fi
-fi
+GITHUB_TOKEN="$(gh auth token)"
+export GITHUB_TOKEN
 
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 
@@ -25,15 +23,13 @@ if [ ! -e ~/.config/chezmoi/chezmoi.toml ]; then
 fi
 
 # `mise exec`, not `mise use -g`: that would write the mise config chezmoi is about to deploy.
-# Clone via https, a new machine might not have an ssh key yet.
 mise exec chezmoi@latest -- chezmoi init https://github.com/syphar/dotfiles.git
-git -C "$dotfiles" remote set-url --push origin git@github.com:syphar/dotfiles.git
 # asks before replacing files that already exist
 mise exec chezmoi@latest -- chezmoi apply --less-interactive
 
-# before `mise install`, some cargo: tools are compiled
-command -v rustup >/dev/null ||
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+# installs rustup. After `chezmoi apply`, or it writes its own git name & email to ~/.gitconfig.
+# Before `mise install`, some cargo: tools are compiled
+/usr/local/bin/init.sh
 
 mise install || echo "some tools failed, re-run \`mise install\` later" >&2
 
@@ -43,4 +39,4 @@ mise install || echo "some tools failed, re-run \`mise install\` later" >&2
 cd "$dotfiles"
 just update-vim
 
-echo "done. Left to do: chsh to fish, log in to gh / claude / codex"
+echo "done. Left to do: chsh to fish, log in to claude / codex"
