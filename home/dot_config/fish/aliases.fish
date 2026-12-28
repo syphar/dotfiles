@@ -38,6 +38,12 @@ abbr -ag tfp terraform plan
 abbr -ag tfa terraform apply
 abbr -ag tfi terraform init
 abbr -ag tf terraform
+
+abbr -ag tgp terragrunt plan
+abbr -ag tga terragrunt apply
+abbr -ag tgi terragrunt init
+abbr -ag tg terragrunt
+
 alias gca 'git commit -e -F (generate-commit-message | psub)'
 
 abbr -ag bcon bacon
