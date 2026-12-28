@@ -34,5 +34,6 @@ Host rustvm-eu-1
   User gh-syphar
   HostName dev-desktop-eu-1.infra.rust-lang.org 
 
-Host *
+# only where 1Password runs, elsewhere this would override a forwarded agent
+Match exec "test -S ~/.1password/agent.sock"
   IdentityAgent ~/.1password/agent.sock
