@@ -198,6 +198,7 @@ hyperfine = "latest"
 mermaid-ascii = "latest"
 "cargo:cargo-ward" = "latest"
 "github:buger/goreplay" = "latest"
+"cargo:crabz" = "latest"
 
 [settings.cargo]
 binstall = true
