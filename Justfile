@@ -39,6 +39,7 @@ daily-update:
 daily-update-server:
     # git pull + apply in the chezmoi source dir (this Justfile included)
     chezmoi update
+    mise self-update -y
     mise upgrade
     if command -v rustup >/dev/null; then rustup update; fi
 
