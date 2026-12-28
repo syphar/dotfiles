@@ -28,6 +28,8 @@ if status --is-interactive
         # autopair needs fish 4 too; its keys are only bound at the first prompt, so
         # dropping the handler is enough
         functions -e _autopair_key_bindings
+        # fish 3 has no `commandline --tokens-expanded`; --tokenize doesn't expand ~ and variables
+        functions _fzf_search_directory | string replace -- --tokens-expanded --tokenize | source
     end
 
     set -Ux CARAPACE_BRIDGES 'zsh,fish,bash,inshellisense' # optional
