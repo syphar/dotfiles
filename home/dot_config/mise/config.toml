@@ -196,6 +196,7 @@ hyperfine = "latest"
 "npm:@mermaid-js/mermaid-cli" = "latest"
 mermaid-ascii = "latest"
 "cargo:cargo-ward" = "latest"
+"github:buger/goreplay" = "latest"
 
 [settings.cargo]
 binstall = true
