@@ -27,6 +27,7 @@ those, so after editing one run `chezmoi apply <target path>`, or the next
 
 Use `just` as the main entrypoint:
 
+- `./machine-init`: set up a new machine (mise, chezmoi, rust, tmux, nvim).
 - `just --list`: show available maintenance tasks.
 - `just daily-update`: run the full local update workflow.
 - `just dotfiles`: `chezmoi re-add` copied files, then `chezmoi apply`.
