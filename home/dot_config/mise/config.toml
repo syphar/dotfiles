@@ -188,6 +188,7 @@ tombi = "latest" # TOML language server/formatter/linter
 harper-ls = "latest" # grammar/spelling language server
 "github:universal-ctags/ctags-nightly-build" = { version = "latest", matching = "release.tar.xz" } # Universal Ctags, also on the server
 fd = "latest"
+fish = "latest" # config.fish switches to it when the login shell is fish 3 (server)
 fzf = "latest" # fzf.fish needs `toggle-raw`, the distro fzf on the server is too old
 rg = "latest"
 gitui = "latest"
