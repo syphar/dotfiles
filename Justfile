@@ -39,10 +39,10 @@ daily-update-server:
     chezmoi update
     mise self-update -y
     mise upgrade
-    if command -v rustup >/dev/null; then just update-rust; fi
-    if command -v bat >/dev/null; then just update-bat-cache; fi
-    if command -v gh >/dev/null; then just update-gh-extensions; fi
-    if command -v docker >/dev/null; then just clear-docker-daily; fi
+    just update-rust
+    just update-bat-cache
+    just update-gh-extensions
+    just clear-docker-daily
 
     # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
     # per-machine state (fish_variables) doesn't know them here
