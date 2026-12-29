@@ -43,6 +43,7 @@ daily-update-server:
     if command -v rustup >/dev/null; then rustup update; fi
     just update-bat-cache
     just update-gh-extensions
+    if command -v docker >/dev/null; then just clear-docker-daily; fi
 
     # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
     # per-machine state (fish_variables) doesn't know them here
