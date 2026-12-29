@@ -200,6 +200,7 @@ mermaid-ascii = "latest"
 "github:buger/goreplay" = "latest"
 "cargo:crabz" = "latest"
 bat = "latest"
+gh = "latest"
 
 [settings.cargo]
 binstall = true
