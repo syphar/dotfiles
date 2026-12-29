@@ -157,8 +157,6 @@
 [log]
 	date = iso
 [credential "https://github.com"]
-	# empty: drop system-wide helpers, the rust-lang dev-desktops have their own
-	helper =
 	helper = !gh auth git-credential
 [credential "https://git.heroku.com"]
 	helper = !heroku git:credentials
