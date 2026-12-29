@@ -40,7 +40,7 @@ daily-update-server:
     chezmoi update
     mise self-update -y
     mise upgrade
-    if command -v rustup >/dev/null; then rustup update; fi
+    if command -v rustup >/dev/null; then just update-rust; fi
     if command -v bat >/dev/null; then just update-bat-cache; fi
     if command -v gh >/dev/null; then just update-gh-extensions; fi
     if command -v docker >/dev/null; then just clear-docker-daily; fi
@@ -151,7 +151,12 @@ update-rust: && build-docs-rs-mcp
 build-docs-rs-mcp:
     #!/usr/bin/env bash
     set -euo pipefail
-    cd "$SRC_DIR/rust-lang/docs-rs-mcp"
+    repo="$SRC_DIR/rust-lang/docs-rs-mcp"
+    if [ ! -d "$repo" ]; then
+      echo "no docs-rs-mcp checkout, skipping"
+      exit 0
+    fi
+    cd "$repo"
 
     if [ -n "$(git status --porcelain)" ]; then
       echo "unclean worktree"
