@@ -199,6 +199,7 @@ mermaid-ascii = "latest"
 "cargo:cargo-ward" = "latest"
 "github:buger/goreplay" = "latest"
 "cargo:crabz" = "latest"
+bat = "latest"
 
 [settings.cargo]
 binstall = true
