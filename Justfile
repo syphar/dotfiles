@@ -51,7 +51,8 @@ daily-update-server:
 
     just update-tmux-plugins
 
-    if [ -d "$SRC_DIR" ]; then just update-git-repos update-git-worktrees; fi
+    just update-git-repos
+    just update-git-worktrees
 
 update-tmux-plugins:
     ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
