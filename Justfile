@@ -19,7 +19,7 @@ daily-update:
 
     just clear-disk-space-daily
 
-    gh extension upgrade --all
+    just update-gh-extensions
 
     just dotfiles
     just update-bat-cache
@@ -42,6 +42,7 @@ daily-update-server:
     mise upgrade
     if command -v rustup >/dev/null; then rustup update; fi
     just update-bat-cache
+    just update-gh-extensions
 
     # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
     # per-machine state (fish_variables) doesn't know them here
@@ -64,6 +65,9 @@ update-git-worktrees:
 
 update-bat-cache:
     bat cache --build
+
+update-gh-extensions:
+    gh extension upgrade --all
 
 update-generated-autocompletes:
     poetry completions fish > ~/.config/fish/completions/poetry.fish
