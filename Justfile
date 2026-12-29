@@ -26,8 +26,7 @@ daily-update:
     just update-fish
     just update-vim
 
-    # update tmux plugins
-    ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
+    just update-tmux-plugins
 
     (cd "$SRC_DIR/rust-lang/docs.rs" && clean-git-remotes origin upstream guillaumegomez)
 
@@ -50,10 +49,12 @@ daily-update-server:
     just clean-fish
     just update-vim
 
-    # update tmux plugins
-    ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
+    just update-tmux-plugins
 
     if [ -d "$SRC_DIR" ]; then just update-git-repos update-git-worktrees; fi
+
+update-tmux-plugins:
+    ./find_repos "$HOME/.tmux/plugins" | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
 
 update-git-repos:
     ./find_repos $SRC_DIR | xargs -r -n 1 sh -c 'just update-git-repo $0 || exit 255'
