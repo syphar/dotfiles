@@ -21,9 +21,8 @@ daily-update:
 
     gh extension upgrade --all
 
-    bat cache --build
-
     just dotfiles
+    just update-bat-cache
     just update-fish
     just update-vim
 
@@ -42,6 +41,7 @@ daily-update-server:
     mise self-update -y
     mise upgrade
     if command -v rustup >/dev/null; then rustup update; fi
+    just update-bat-cache
 
     # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
     # per-machine state (fish_variables) doesn't know them here
@@ -61,6 +61,9 @@ garbage-collect-git-repos:
 
 update-git-worktrees:
     ./find_worktrees $SRC_DIR | xargs -r -n 1 sh -c 'just update-git-worktree $0 || exit 255'
+
+update-bat-cache:
+    bat cache --build
 
 update-generated-autocompletes:
     poetry completions fish > ~/.config/fish/completions/poetry.fish
