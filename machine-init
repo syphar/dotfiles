@@ -27,9 +27,9 @@ mise exec chezmoi@latest -- chezmoi init https://github.com/syphar/dotfiles.git
 # asks before replacing files that already exist
 mise exec chezmoi@latest -- chezmoi apply --less-interactive
 
-# installs rustup. After `chezmoi apply`, or it writes its own git name & email to ~/.gitconfig.
-# Before `mise install`, some cargo: tools are compiled
-/usr/local/bin/init.sh
+# before `mise install`, some cargo: tools are compiled
+command -v rustup >/dev/null ||
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 
 mise install || echo "some tools failed, re-run \`mise install\` later" >&2
 
