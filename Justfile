@@ -41,8 +41,8 @@ daily-update-server:
     mise self-update -y
     mise upgrade
     if command -v rustup >/dev/null; then rustup update; fi
-    just update-bat-cache
-    just update-gh-extensions
+    if command -v bat >/dev/null; then just update-bat-cache; fi
+    if command -v gh >/dev/null; then just update-gh-extensions; fi
     if command -v docker >/dev/null; then just clear-docker-daily; fi
 
     # no `fisher update`: plugin files come from the dotfiles repo, and fisher's
