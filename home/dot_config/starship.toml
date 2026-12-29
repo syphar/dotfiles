@@ -15,6 +15,14 @@ add_newline = false
 
 command_timeout = 500
 
+# over SSH: user🌐host
+[username]
+format = "[$user]($style)"
+
+[hostname]
+ssh_symbol = "🌐"
+format = "[$ssh_symbol$hostname]($style) "
+
 [git_branch]
 format = "[$symbol $branch ]($style)"
 symbol = ""
