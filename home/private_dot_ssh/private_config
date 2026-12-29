@@ -33,7 +33,6 @@ Host rustvm-eu-1
   # germany / aarch64
   User gh-syphar
   HostName dev-desktop-eu-1.infra.rust-lang.org 
-
 Host rustvm-*
   ForwardAgent yes
 
