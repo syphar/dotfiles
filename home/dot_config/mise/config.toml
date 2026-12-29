@@ -201,6 +201,7 @@ mermaid-ascii = "latest"
 "cargo:crabz" = "latest"
 bat = "latest"
 gh = "latest"
+mold = "latest"
 
 [settings.cargo]
 binstall = true
