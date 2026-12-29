@@ -3,17 +3,12 @@
 #   bash <(curl -fsSL https://raw.githubusercontent.com/syphar/dotfiles/main/machine-init)
 set -euo pipefail
 
-for cmd in curl gh git cc make tmux; do
+for cmd in curl git cc make tmux; do
     command -v "$cmd" >/dev/null || { echo "please install $cmd first" >&2; exit 1; }
 done
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 dotfiles="$HOME/src/dotfiles"
-
-gh auth status &>/dev/null || gh auth login --hostname github.com --git-protocol https
-# without a token, `mise install` runs into GitHub's anonymous rate limit
-GITHUB_TOKEN="$(gh auth token)"
-export GITHUB_TOKEN
 
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 
@@ -22,15 +17,22 @@ if [ ! -e ~/.config/chezmoi/chezmoi.toml ]; then
     printf 'sourceDir = "%s"\nmode = "symlink"\n' "$dotfiles" >~/.config/chezmoi/chezmoi.toml
 fi
 
-# `mise exec`, not `mise use -g`: that would write the mise config chezmoi is about to deploy.
+# `mise exec`, because the mise config that makes a plain `chezmoi` work is only deployed here
 mise exec chezmoi@latest -- chezmoi init https://github.com/syphar/dotfiles.git
 # asks before replacing files that already exist
 mise exec chezmoi@latest -- chezmoi apply --less-interactive
 
-# before `mise install`, some cargo: tools are compiled
+mise install gh
+gh auth status &>/dev/null || gh auth login --hostname github.com --git-protocol https
+# without a token, `mise install` runs into GitHub's anonymous rate limit
+GITHUB_TOKEN="$(gh auth token)"
+export GITHUB_TOKEN
+
+# before `mise install`, some cargo: tools are compiled, and ~/.cargo/config.toml links with mold
 command -v rustup >/dev/null ||
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 
+mise install mold
 mise install || echo "some tools failed, re-run \`mise install\` later" >&2
 
 [ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
