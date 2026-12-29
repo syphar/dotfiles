@@ -301,10 +301,7 @@ link-docsrs-agents:
 clear-dropbox-cache:
     rm -rf ~/Dropbox/.dropbox.cache/*
 
-clear-disk-space-daily:
-    just clear-docker-daily
-    just clean-tmp
-    just clear-trash
+clear-disk-space-daily: clear-docker-daily clean-tmp clear-trash
 
 clear-trash:
     # clear items from trash that are sitting in there since >30d
@@ -315,19 +312,19 @@ clean-tmp:
     fd --hidden --no-ignore --max-depth 1 --changed-before 7d . "$TMP_DIR" --exec-batch gio trash -f --
     fd --hidden --no-ignore --max-depth 1 --changed-before 1d . "$HOME/Downloads/" --exec-batch gio trash -f --
 
-clear-disk-space:
-    just clear-dropbox-cache
-    just clear-logs
-    just clear-docker
-    just clear-cargo-cache
-    just clear-go-caches
-    just clear-dev-environments
-    just clear-caches
-    just clear-rust-target-directories {{ SRC_DIR }}
-    just clear-rust-target-directories {{ TMP_DIR }}
-    just clear-rust-disk-space
-    just clear-docsrs-dev
-    just garbage-collect-git-repos
+clear-disk-space: \
+    clear-dropbox-cache \
+    clear-logs \
+    clear-docker \
+    clear-cargo-cache \
+    clear-go-caches \
+    clear-dev-environments \
+    clear-caches \
+    (clear-rust-target-directories SRC_DIR) \
+    (clear-rust-target-directories TMP_DIR) \
+    clear-rust-disk-space \
+    clear-docsrs-dev \
+    garbage-collect-git-repos
 
 clear-go-caches:
     go clean -cache
