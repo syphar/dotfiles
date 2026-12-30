@@ -3,6 +3,10 @@
 startup_command = "clear"
 windows = []
 
+# use zoxide live; by default sesh keeps its own copy that misses `cd` / `zoxide add`
+[frecency]
+list_command = "zoxide query --list --score"
+
 [[session]] 
 name = "dotfiles" 
 path = "~/src/dotfiles"
