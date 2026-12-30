@@ -197,7 +197,7 @@ hyperfine = "latest"
 "npm:@mermaid-js/mermaid-cli" = "latest"
 mermaid-ascii = "latest"
 "cargo:cargo-ward" = "latest"
-"github:buger/goreplay" = "latest"
+"github:buger/goreplay" = { version = "latest", os = ["linux/x64", "macos"] } # no linux/arm64 release (server)
 "cargo:crabz" = "latest"
 bat = "latest"
 gh = "latest"
