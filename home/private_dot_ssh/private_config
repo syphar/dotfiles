@@ -13,6 +13,11 @@ Host docsrs-staging-bastion
   Hostname bastion.docs-rs-staging.rust-lang.net
   Compression yes
 
+Host docsrs-prod-bastion
+  User syphar
+  Hostname bastion.docs-rs-prod.rust-lang.net
+  Compression yes
+
 Host rustvm-us-2
   # US / Iowa
   User gh-syphar
@@ -32,6 +37,7 @@ Host rustvm-eu-1
   # germany / aarch64
   User gh-syphar
   HostName dev-desktop-eu-1.infra.rust-lang.org 
+
 Host rustvm-*
   ForwardAgent yes
 
