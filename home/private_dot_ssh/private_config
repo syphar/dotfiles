@@ -44,3 +44,5 @@ Host rustvm-*
 # only where 1Password runs, elsewhere this would override a forwarded agent
 Match exec "test -S ~/.1password/agent.sock"
   IdentityAgent ~/.1password/agent.sock
+
+# vim: ft=sshconfig
