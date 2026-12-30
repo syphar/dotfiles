@@ -1,7 +1,6 @@
 Host rust-lang-bastion
   User syphar
   Hostname bastion.infra.rust-lang.org
-  Compression yes
 
 Host docsrs 
   User ubuntu 
