@@ -19,12 +19,12 @@ Host docsrs-prod-bastion
   Compression yes
 
 Host rustvm-us-2
-  # US / Iowa
+  # US / Iowa / amd64
   User gh-syphar
   HostName dev-desktop-us-2.infra.rust-lang.org 
 
 Host rustvm-us-1
-  # US / N. Virginia
+  # US / N. Virginia / aarch64
   User gh-syphar
   HostName dev-desktop-us-1.infra.rust-lang.org 
 
