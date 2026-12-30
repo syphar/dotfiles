@@ -60,6 +60,7 @@ return {
 				or ft == "proto"
 				or ft == "javascript"
 				or ft == "css"
+				or ft == "typst"
 			then
 				return { timeout_ms = TIMEOUT, lsp_format = "last" }
 			end

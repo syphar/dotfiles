@@ -20,6 +20,7 @@ local servers = {
 	"tailwindcss",
 	"terraformls",
 	"tflint",
+	"tinymist",
 	"tombi",
 	"tsc",
 	"ty",
