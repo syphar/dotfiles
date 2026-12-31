@@ -122,7 +122,9 @@ update-vim:
     rm -f ~/.config/nvim/*.log
 
     nvim --headless '+Lazy! sync' +qa
-    nvim --headless -c "lua require('nvim-treesitter').install(require('dc.utils').treesitter_parsers):wait(300000)" +qa
+    # install what the list has, then add parsers installed on this machine; a failed install skips the export.
+    # To drop a parser, remove it from the list and :TSUninstall it.
+    nvim --headless -c "lua local ts, list = require('nvim-treesitter'), 'treesitter_parser_list.txt'; assert(ts.install(vim.fn.readfile(list)):wait(300000), 'parser install failed'); local langs = ts.get_installed('parsers'); table.sort(langs); vim.fn.writefile(langs, list)" +qa
     # TSUpdate is async on nvim-treesitter main; Lazy's build hook gets killed by +qa
     nvim --headless -c "lua require('nvim-treesitter').update():wait(300000)" +qa
 
