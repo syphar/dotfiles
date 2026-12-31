@@ -76,6 +76,7 @@ default-fonts-other-serif
 deltarpm
 desktop-backgrounds-gnome
 direnv
+discord
 dnf5
 dnf5-plugins
 dnsmasq
