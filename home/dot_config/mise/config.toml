@@ -204,6 +204,7 @@ gh = "latest"
 mold = "latest"
 typst = "latest"
 tinymist = "latest"
+cargo-deny = "latest"
 
 [settings.cargo]
 binstall = true
