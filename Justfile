@@ -96,9 +96,24 @@ update-appimages:
     flatpak run it.mijorus.gearlever --update --all --yes || echo "appimage update failed, but ok"
 
 update-claude-desktop:
+    #!/usr/bin/env bash
+    set -uo pipefail
+
     # unofficial installer (github.com/ajithakdev/claude-desktop-rpm), its own timer is off
     claude-desktop-rpm self-update || echo "self-update failed, but ok"
-    claude-desktop-rpm update || echo "update failed, but ok"
+
+    log=$(mktemp)
+    trap 'rm -f "$log"' EXIT
+    # with the app open, `update` only fails when there is a new version
+    until claude-desktop-rpm update 2>&1 | tee "$log"; do
+        if [ -t 0 ] && grep -q "Claude Desktop is running" "$log"; then
+            read -rsn1 -p "Update available: quit Claude Desktop, then press any key to continue "
+            echo
+        else
+            echo "update failed, but ok"
+            break
+        fi
+    done
 
 backup-package-list:
     # Flatpak entries retain their origin for restoration; the DNF source
