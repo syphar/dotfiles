@@ -122,6 +122,7 @@ update-vim:
     rm -f ~/.config/nvim/*.log
 
     nvim --headless '+Lazy! sync' +qa
+    nvim --headless -c "lua require('nvim-treesitter').install(require('dc.utils').treesitter_parsers):wait(300000)" +qa
     # TSUpdate is async on nvim-treesitter main; Lazy's build hook gets killed by +qa
     nvim --headless -c "lua require('nvim-treesitter').update():wait(300000)" +qa
 
