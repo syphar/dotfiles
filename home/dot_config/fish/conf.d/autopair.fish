@@ -1,6 +1,7 @@
-status is-interactive || exit
+status is-interactive
+or exit
 
-function _autopair_missing_closers --description 'List the closing characters missing from $text' --argument-names text
+function _autopair_missing_closers --argument-names text
     set --local grammar '(?sx) (?(DEFINE)
         (?<code_text>    (?: (?&code) | [)}\]] )* )
         (?<code>         (?&escape)
@@ -40,7 +41,7 @@ function _autopair_missing_closers --description 'List the closing characters mi
         string replace '{' '}'
 end
 
-function _autopair_is_separator --description 'Test if a character ends a word' --argument-names character next
+function _autopair_is_separator --argument-names character next
     switch "$character"
         case '' ' ' \t \n ';' '|' '<' '>'
             true
@@ -51,11 +52,11 @@ function _autopair_is_separator --description 'Test if a character ends a word' 
     end
 end
 
-function _autopair_drop_right --description 'Drop $count characters from the end of $text' --argument-names text count
+function _autopair_drop_right --argument-names text count
     string match --regex --groups-only -- "(?s)^(.*).{$count}\z" "$text" | string collect
 end
 
-function _autopair_handle_insertion --description 'Close a pair, or move past a closing character' --argument-names left right old_line
+function _autopair_handle_insertion --argument-names left right old_line
     set --local line "$left$right"
     set --local old_left (_autopair_drop_right "$old_line" (string length -- "$right"))
     set --local left_closers (_autopair_missing_closers "$left")
@@ -64,11 +65,11 @@ function _autopair_handle_insertion --description 'Close a pair, or move past a 
     set right (string split --no-empty '' -- "$right")
 
     if test (count $left_closers) -gt (count $old_left_closers)
-        if _autopair_is_separator $right[1..2] ||
-                test "$right[1]" = "$old_left_closers[-1]"
-            if ! contains -- $left_closers[-1] $right ||
-                    test (count (_autopair_missing_closers "$line")) -gt \
-                        (count (_autopair_missing_closers "$old_line"))
+        if _autopair_is_separator $right[1..2]
+            or test "$right[1]" = "$old_left_closers[-1]"
+            if not contains -- $left_closers[-1] $right
+                or test (count (_autopair_missing_closers "$line")) -gt \
+                    (count (_autopair_missing_closers "$old_line"))
                 set --prepend right $left_closers[-1]
             end
         end
@@ -81,15 +82,15 @@ function _autopair_handle_insertion --description 'Close a pair, or move past a 
     printf %s "$left" $right
 end
 
-function _autopair_handle_deletion --description 'Delete both characters of an empty pair' --argument-names left right old_line
+function _autopair_handle_deletion --argument-names left right old_line
     set --local old_left (_autopair_drop_right "$old_line" (string length -- "$right"))
     set --local left_closers (_autopair_missing_closers "$left")
     set --local old_left_closers (_autopair_missing_closers "$old_left")
 
     set right (string split --no-empty '' -- "$right")
 
-    while test (count $old_left_closers) -gt (count $left_closers) &&
-            test "$right[1]" = "$old_left_closers[-1]"
+    while test (count $old_left_closers) -gt (count $left_closers)
+        and test "$right[1]" = "$old_left_closers[-1]"
         set --erase old_left_closers[-1]
         set --erase right[1]
     end
@@ -97,7 +98,7 @@ function _autopair_handle_deletion --description 'Delete both characters of an e
     printf %s "$left" $right
 end
 
-function _autopair_handle_complete --description 'Take out the closing characters before Tab completes' --argument-names left right token
+function _autopair_handle_complete --argument-names left right token
     set --local closers
 
     if test (count (_autopair_missing_closers "$left$right")) -eq \
@@ -121,7 +122,7 @@ function _autopair_handle_complete --description 'Take out the closing character
     string join0 -- "$left$right" $closers
 end
 
-function _autopair_handle_completion --description 'Put back the closing characters Tab took out' --argument-names left right old_line closers
+function _autopair_handle_completion --argument-names left right old_line closers
     if test (count (_autopair_missing_closers "$left$right")) -lt \
             (count (_autopair_missing_closers "$old_line"))
         set closers (string sub --start 2 -- "$closers")
@@ -130,12 +131,13 @@ function _autopair_handle_completion --description 'Put back the closing charact
     printf %s "$left" $closers "$right"
 end
 
-function _autopair_handle_set_line --description 'Remember the line before a key changes it' --argument-names left right
+function _autopair_handle_set_line --argument-names left right
     printf %s "$left" "$right"
 end
 
-function _autopair_dispatch --description "Run a message's handler on the command line" --argument-names message
-    commandline --search-field >/dev/null && return
+function _autopair_dispatch --argument-names message
+    commandline --search-field >/dev/null
+    and return
 
     set --local token
     set --local left
@@ -143,12 +145,16 @@ function _autopair_dispatch --description "Run a message's handler on the comman
 
     switch $message
         case insertion
-            commandline --showing-suggestion && return
+            commandline --showing-suggestion
+            and return
         case complete
-            commandline --paging-mode && return
+            commandline --paging-mode
+            and return
+
             set token "$(commandline --current-token --cut-at-cursor)"
         case completion
-            commandline --paging-mode && return
+            commandline --paging-mode
+            and return
     end
 
     set --local cursor (commandline --cursor)
@@ -168,15 +174,19 @@ function _autopair_dispatch --description "Run a message's handler on the comman
     end
 end
 
-function _autopair_erase_key_bindings --description 'Erase the key bindings autopair added'
+function _autopair_erase_key_bindings
     bind --user | while read --tokenize --list tokens
-        argparse --stop-nonopt M= m= -- $tokens[2..] || continue
-        string match --quiet -- '_autopair_*' $argv[2..] || continue
+        argparse --stop-nonopt M= m= -- $tokens[2..]
+        or continue
+
+        string match --quiet -- '_autopair_*' $argv[2..]
+        or continue
+
         bind --erase $argv_opts $argv[1]
     end
 end
 
-function _autopair_key_bindings --description "Bind autopair's keys" --on-event fish_prompt
+function _autopair_key_bindings --on-event fish_prompt
     set --local mode insert
     set --local presets "$(bind --preset --mode insert)"
 
@@ -185,27 +195,34 @@ function _autopair_key_bindings --description "Bind autopair's keys" --on-event 
         set presets "$(bind --preset --mode default)"
     end
 
-    test "$presets" = "$_autopair_presets" && return
+    test "$presets" = "$_autopair_presets"
+    and return
 
     set --global _autopair_presets $presets
 
     _autopair_erase_key_bindings
 
     for key in '(' '[' '{' '"' "'" ')' ']' '}'
-        bind --user --mode $mode $key &>/dev/null && continue
+        bind --user --mode $mode $key &>/dev/null
+        and continue
+
         bind --mode $mode $key begin-undo-group \
             '_autopair_dispatch set_line' self-insert \
             '_autopair_dispatch insertion' end-undo-group
     end
 
     string split \n -- $presets | while read --tokenize --list tokens
-        argparse --stop-nonopt preset M= -- $tokens[2..] || continue
+        argparse --stop-nonopt preset M= -- $tokens[2..]
+        or continue
 
-        set --query argv[1] || continue
+        set --query argv[1]
+        or continue
+
         set --local key $argv[1]
         set --local commands $argv[2..]
 
-        bind --user --mode $mode $key &>/dev/null && continue
+        bind --user --mode $mode $key &>/dev/null
+        and continue
 
         switch "$commands"
             case 'complete*'
